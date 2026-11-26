@@ -1,0 +1,316 @@
+<Window x:Class="QLThuVien.GUI.Views.TaiKhoan.DangNhapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:QLThuVien.GUI.Controls"
+        Title="Đăng nhập - Hệ thống Quản lý Thư viện Đại học Quốc gia"
+        Icon="/QLThuVien.GUI;component/Images/LogoDHQG.ico"
+        Width="1140" Height="690" MinWidth="1040" MinHeight="640"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="White" FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <LinearGradientBrush x:Key="LoginGradient" StartPoint="0,0" EndPoint="0.8,1">
+            <GradientStop Color="#06162D" Offset="0"/>
+            <GradientStop Color="#0A2F66" Offset="0.6"/>
+            <GradientStop Color="#0F4AA3" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="LoginPrimaryGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#1A8CF2" Offset="0"/>
+            <GradientStop Color="#1D5FE6" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Cửa sổ vòm: nền sáng mờ dần xuống đáy -->
+        <LinearGradientBrush x:Key="ArchGlow" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#2EFFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Nút đăng nhập chính -->
+        <Style x:Key="LoginPrimaryButton" TargetType="Button">
+            <Setter Property="Button.Height" Value="50"/>
+            <Setter Property="Button.Background" Value="{StaticResource LoginPrimaryGradient}"/>
+            <Setter Property="Button.Foreground" Value="White"/>
+            <Setter Property="Button.BorderThickness" Value="0"/>
+            <Setter Property="Button.FontSize" Value="14.5"/>
+            <Setter Property="Button.FontWeight" Value="SemiBold"/>
+            <Setter Property="Button.Cursor" Value="Hand"/>
+            <Setter Property="Button.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#2563EB" BlurRadius="18" ShadowDepth="5" Opacity="0.30"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                <Setter Property="UIElement.Opacity" Value="0.92"/>
+                            </Trigger>
+                            <Trigger Property="ButtonBase.IsPressed" Value="True">
+                                <Setter Property="UIElement.Opacity" Value="0.82"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút tra cứu không cần đăng nhập -->
+        <Style x:Key="PublicLookupButtonStyle" TargetType="Button">
+            <Setter Property="Button.Height" Value="58"/>
+            <Setter Property="Button.Background" Value="#F6F9FE"/>
+            <Setter Property="Button.Foreground" Value="#1D5EAA"/>
+            <Setter Property="Button.BorderBrush" Value="#D3E1F5"/>
+            <Setter Property="Button.BorderThickness" Value="1"/>
+            <Setter Property="Button.Cursor" Value="Hand"/>
+            <Setter Property="Button.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                <Setter Property="Button.Background" Value="#EAF2FF"/>
+                                <Setter Property="Button.BorderBrush" Value="#2C6EBC"/>
+                            </Trigger>
+                            <Trigger Property="ButtonBase.IsPressed" Value="True">
+                                <Setter Property="UIElement.Opacity" Value="0.84"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút chữ "Quên mật khẩu" -->
+        <Style x:Key="TextLinkButton" TargetType="Button">
+            <Setter Property="Button.Foreground" Value="#2563EB"/>
+            <Setter Property="Button.FontSize" Value="12.5"/>
+            <Setter Property="Button.FontWeight" Value="SemiBold"/>
+            <Setter Property="Button.Cursor" Value="Hand"/>
+            <Setter Property="Button.Background" Value="Transparent"/>
+            <Setter Property="Button.BorderThickness" Value="0"/>
+            <Setter Property="Button.Padding" Value="4,3"/>
+            <Setter Property="Button.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                                <Setter Property="Button.Foreground" Value="#1A47B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PlaceholderText" TargetType="TextBlock">
+            <Setter Property="TextBlock.Foreground" Value="#98A2B3"/>
+            <Setter Property="TextBlock.FontSize" Value="13.5"/>
+            <Setter Property="TextBlock.IsHitTestVisible" Value="False"/>
+            <Setter Property="TextBlock.VerticalAlignment" Value="Center"/>
+            <Setter Property="TextBlock.Visibility" Value="Collapsed"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="TextBlock.FontWeight" Value="SemiBold"/>
+            <Setter Property="TextBlock.FontSize" Value="12.5"/>
+            <Setter Property="TextBlock.Foreground" Value="#344054"/>
+            <Setter Property="TextBlock.Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <!-- Dòng tính năng bên panel trái -->
+        <Style x:Key="FeatureText" TargetType="TextBlock">
+            <Setter Property="TextBlock.Foreground" Value="#E3EEFB"/>
+            <Setter Property="TextBlock.FontSize" Value="13.5"/>
+            <Setter Property="TextBlock.VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="FeatureDot" TargetType="Border">
+            <Setter Property="Border.Width" Value="22"/>
+            <Setter Property="Border.Height" Value="22"/>
+            <Setter Property="Border.CornerRadius" Value="11"/>
+            <Setter Property="Border.Background" Value="#2EFFFFFF"/>
+            <Setter Property="Border.Margin" Value="0,0,12,0"/>
+            <Setter Property="Border.VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="55*"/>
+            <ColumnDefinition Width="45*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= PANEL THƯƠNG HIỆU ================= -->
+        <Border Grid.Column="0" Background="{StaticResource LoginGradient}" ClipToBounds="True">
+            <Grid>
+
+                <!-- Họa tiết: ba lớp vòm cửa sổ thư viện, cắt nhẹ ở đáy panel -->
+                <Canvas HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="260" Height="440"
+                        Margin="0,0,34,-30" IsHitTestVisible="False">
+                    <!-- ô cửa sáng ở lớp trong cùng -->
+                    <Path Fill="{StaticResource ArchGlow}"
+                          Data="M62,440 L62,132 A68,68 0 0 1 198,132 L198,440 Z"/>
+                    <!-- ba đường viền vòm đồng tâm -->
+                    <Path Stroke="#59FFFFFF" StrokeThickness="1.5"
+                          Data="M62,440 L62,132 A68,68 0 0 1 198,132 L198,440"/>
+                    <Path Stroke="#33FFFFFF" StrokeThickness="1.2"
+                          Data="M32,440 L32,132 A98,98 0 0 1 228,132 L228,440"/>
+                    <Path Stroke="#1FFFFFFF" StrokeThickness="1"
+                          Data="M2,440 L2,132 A128,128 0 0 1 258,132 L258,440"/>
+                    <!-- chấm vàng đỉnh vòm -->
+                    <Ellipse Canvas.Left="125" Canvas.Top="60" Width="10" Height="10" Fill="#E4B84C"/>
+                </Canvas>
+
+                <Grid Margin="52,40,44,34">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Thương hiệu -->
+                    <StackPanel Orientation="Horizontal">
+                        <Border CornerRadius="13" Background="#F2FFFFFF" Margin="0,0,14,0" Padding="11,8">
+                            <Image Source="/Images/LogoDHQG.png" Height="40" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Thư viện Đại học Quốc gia" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                            <TextBlock Text="Hệ thống Quản lý Thư viện" Foreground="#B9D0EC" FontSize="11.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Nội dung chính -->
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="400">
+                        <Border Width="44" Height="3" Background="#E4B84C" CornerRadius="2" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+                        <TextBlock Text="Tri thức hôm nay,&#x0a;kiến tạo tương lai" FontFamily="Georgia"
+                                   Foreground="White" FontSize="38" FontWeight="Bold" LineHeight="49"/>
+                        <TextBlock Margin="0,18,0,30" Foreground="#CFE0F5" FontSize="13.5" LineHeight="22" TextWrapping="Wrap"
+                                   Text="Tra cứu sách nhanh, quản lý mượn trả gọn gàng và tiếp cận tri thức dễ dàng hơn."/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,13">
+                            <Border Style="{StaticResource FeatureDot}">
+                                <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Tìm sách theo tên, tác giả, thể loại" Style="{StaticResource FeatureText}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,13">
+                            <Border Style="{StaticResource FeatureDot}">
+                                <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Trợ lý AI gợi ý sách theo nhu cầu" Style="{StaticResource FeatureText}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource FeatureDot}">
+                                <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Thông tin độc giả được bảo mật" Style="{StaticResource FeatureText}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Chân panel -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Border Width="26" Height="1.5" Background="#80FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Hệ thống Quản lý Thư viện Đại học Quốc gia" Foreground="#9FBBDD" FontSize="11"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ================= PANEL ĐĂNG NHẬP ================= -->
+        <Grid Grid.Column="1" Background="White">
+            <StackPanel VerticalAlignment="Center" MaxWidth="380" Margin="30,0">
+
+                <Border Width="52" Height="52" CornerRadius="26" HorizontalAlignment="Center" Margin="0,0,0,14">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#E8F2FF" Offset="0"/>
+                            <GradientStop Color="#CFE2FC" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="24"
+                               Foreground="#2468B6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <TextBlock Text="Chào mừng trở lại!" FontFamily="Georgia" FontSize="26" FontWeight="Bold" Foreground="#14233A" HorizontalAlignment="Center" TextAlignment="Center"/>
+                <TextBlock Text="Đăng nhập để tiếp tục vào hệ thống" Foreground="#667085" FontSize="13" Margin="0,6,0,26" HorizontalAlignment="Center" TextAlignment="Center"/>
+
+                <TextBlock Text="Tên đăng nhập" Style="{StaticResource FieldLabel}"/>
+                <Grid>
+                    <TextBox x:Name="TxtTenDangNhap" Style="{StaticResource ModernTextBox}" Height="48"
+                             Padding="40,8,12,8" TextChanged="TxtTenDangNhap_TextChanged"/>
+                    <TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="15"
+                               Foreground="#98A2B3" Margin="15,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    <TextBlock x:Name="TxtPlaceholderUser" Text="Nhập tên đăng nhập"
+                               Style="{StaticResource PlaceholderText}" Margin="40,0,0,0"/>
+                </Grid>
+
+                <TextBlock Text="Mật khẩu" Style="{StaticResource FieldLabel}" Margin="0,16,0,7"/>
+                <local:PasswordInputControl x:Name="TxtMatKhau" Height="48"/>
+
+                <Button Content="Quên mật khẩu?" Style="{StaticResource TextLinkButton}"
+                        HorizontalAlignment="Right" Margin="0,6,0,0" Click="BtnQuenMatKhau_Click"/>
+
+                <TextBlock x:Name="TxtLoi" Foreground="#D92D20" TextWrapping="Wrap"
+                           Margin="0,4,0,0" MinHeight="18" FontSize="12.5"/>
+
+                <Button Content="Đăng nhập" Margin="0,8,0,0" Style="{StaticResource LoginPrimaryButton}"
+                        IsDefault="True" Click="BtnDangNhap_Click"/>
+
+                <Grid Margin="0,20,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Height="1" Background="#E4E7EC" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="hoặc" Foreground="#98A2B3" FontSize="12" Margin="12,0"/>
+                    <Border Grid.Column="2" Height="1" Background="#E4E7EC" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Button Style="{StaticResource PublicLookupButtonStyle}" Click="BtnTraCuuCongKhai_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Border Width="34" Height="34" CornerRadius="10" Background="#DCE9FB" Margin="0,0,12,0" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" FontSize="16"
+                                       Foreground="#2468B6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Tra cứu sách nhanh" Foreground="#245FA6" FontWeight="Bold" FontSize="13.5"/>
+                            <TextBlock Text="Không cần đăng nhập" Foreground="#667085" FontSize="11.5" Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+
+                <Grid Margin="0,24,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" Foreground="#8A97AA" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Bảo mật thông tin" Foreground="#8B95A5" FontSize="11"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}" Foreground="#8A97AA" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="An toàn" Foreground="#8B95A5" FontSize="11"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE9D2;" FontFamily="{StaticResource IconFont}" Foreground="#8A97AA" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Hiệu quả" Foreground="#8B95A5" FontSize="11"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

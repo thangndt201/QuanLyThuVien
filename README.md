@@ -1,660 +1,185 @@
-\# 📚 Hệ Thống Quản Lý Thư Viện
+# QuanLyThuVien
 
+Ứng dụng desktop quản lý thư viện được xây dựng bằng **C#, WPF, .NET Framework 4.7.2 và SQL Server**, tổ chức theo kiến trúc **ET – DAL – BUS – GUI**.
 
+Dự án phát triển từ đồ án Quản lý Thư viện của **Nhóm 13**. Repository lưu phiên bản hoàn thiện để giới thiệu các chức năng, tham khảo source và tiếp tục phát triển.
 
-Đồ án phát triển ứng dụng \*\*Quản lý Thư viện\*\* sử dụng \*\*C#\*\*, \*\*WPF\*\*, \*\*SQL Server\*\* và kiến trúc phân tầng \*\*ET - DAL - BUS - GUI\*\*.
+## Chức năng chính
 
+| Nhóm chức năng | Nội dung |
+| --- | --- |
+| Tra cứu sách | Tìm đầu sách, xem thông tin, vị trí và khả năng mượn về hoặc đọc tại chỗ. |
+| Quản lý sách và kho | Quản lý đầu sách, bản sách, mã vạch, vị trí, trạng thái và các danh mục liên quan. |
+| Nhập sách | Quản lý phiếu nhập, nhà cung cấp, bản sách và giá nhập. |
+| Độc giả và thẻ | Quản lý hồ sơ, cấp thẻ, gia hạn thẻ và theo dõi lịch sử thẻ. |
+| Mượn – trả | Lập phiếu mượn, trả từng cuốn, gia hạn và theo dõi hạn trả, lịch sử giao dịch. |
+| Khoản phạt | Theo dõi phạt quá hạn, hư hỏng, mất sách và thanh toán theo quy định thư viện. |
+| Báo cáo | Báo cáo độc giả, mượn – trả, khoản phạt, nhập sách và tình trạng kho. |
+| Quản trị hệ thống | Quản lý tài khoản, vai trò, quyền truy cập và quy định thư viện. Ghi nhận lý do, người thực hiện và lịch sử khóa tài khoản. |
+| Trợ lý AI | Tra cứu thông tin thư viện theo quyền của phiên đăng nhập, kết hợp dịch vụ AI tương thích OpenAI để trình bày kết quả sách công khai. |
+| Excel | Nhập dữ liệu từ file `.xlsx`, xuất dữ liệu và sử dụng các file thử nhập trong thư mục `Ex`. |
 
+Ứng dụng có chế độ khách, cổng độc giả và giao diện nghiệp vụ cho nhân viên, quản trị viên. Các màn hình và thao tác được hiển thị theo vai trò, quyền được cấp.
 
-\## Cấu trúc Solution
+## Công nghệ và kiến trúc
 
+| Thành phần | Công nghệ |
+| --- | --- |
+| Giao diện | WPF, XAML, C#, ViewModel và data binding |
+| Nền tảng | .NET Framework 4.7.2 |
+| Cơ sở dữ liệu | SQL Server, ADO.NET, truy vấn có tham số và transaction |
+| Xác thực | Tài khoản, vai trò, quyền nghiệp vụ, mật khẩu băm PBKDF2 |
+| Báo cáo | SAP Crystal Reports, các mẫu báo cáo `.rpt` |
+| Kết nối AI | HTTP API tương thích OpenAI Chat Completions |
+| Đóng gói | Inno Setup |
 
+Luồng xử lý nghiệp vụ đi từ **GUI → BUS → DAL → SQL Server**. Các lớp dữ liệu trong **ET** được dùng chung giữa các tầng.
 
-Tên Solution:
+| Project | Trách nhiệm |
+| --- | --- |
+| `QLThuVien.ET` | Các lớp dữ liệu, mô hình nghiệp vụ, phiên đăng nhập và kết quả xử lý. |
+| `QLThuVien.DAL` | Truy cập SQL Server, thực hiện truy vấn, transaction và chuẩn bị database. |
+| `QLThuVien.BUS` | Kiểm tra dữ liệu, điều kiện nghiệp vụ, quyền truy cập và điều phối xử lý. |
+| `QLThuVien.GUI` | Giao diện WPF, ViewModel, điều hướng và tương tác với người dùng. |
 
-
-
-```text
-
-QLThuVien\_Nhom13
-
-```
-
-
-
-Cấu trúc các project:
-
-
-
-```text
-
-QLThuVien\_Nhom13
-
-│
-
-├── QLThuVien.ET
-
-│   ├── Entities
-
-│   ├── DTOs
-
-│   └── Enums
-
-│
-
-├── QLThuVien.DAL
-
-│   ├── Data
-
-│   └── Repositories
-
-│
-
-├── QLThuVien.BUS
-
-│
-
-└── QLThuVien.GUI
-
-&#x20;   ├── Views
-
-&#x20;   ├── ViewModels
-
-&#x20;   ├── Common
-
-&#x20;   └── Resources
-
-```
-
-
-
-\---
-
-
-
-\## 1. QLThuVien.ET
-
-
-
-Project `QLThuVien.ET` chứa các đối tượng dữ liệu được sử dụng chung trong hệ thống.
-
-
-
-\### Entities
-
-
-
-Chứa các class tương ứng với các bảng trong database.
-
-
-
-Ví dụ:
-
-
+## Cấu trúc repository
 
 ```text
-
-DauSach
-
-BanSach
-
-DocGia
-
-PhieuMuon
-
-ChiTietPhieuMuon
-
-...
-
+QuanLyThuVien/
+├── QuanLyThuVien.sln
+├── QLThuVien.ET/
+├── QLThuVien.DAL/
+│   └── CoSoDuLieu/
+│       ├── QuanLyThuVien_schema.sql
+│       ├── QuanLyThuVien_data.sql
+│       ├── QuanLyThuVien_upgrade.sql
+│       └── QuanLyThuVien_bo_sung_du_lieu.sql
+├── QLThuVien.BUS/
+├── QLThuVien.GUI/
+│   ├── App.config
+│   ├── Views/
+│   ├── ViewModels/
+│   ├── Services/
+│   ├── Images/
+│   └── Reports/
+├── Ex/
+├── QuanLyThuVien.iss
+├── HuongDanDongGoi.md
+└── README.md
 ```
 
+## Chuẩn bị môi trường
 
+- Máy Windows 64-bit.
+- Visual Studio 2022 với workload **.NET desktop development**.
+- **.NET Framework 4.7.2 Developer Pack** để build project. [Tải từ Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472).
+- SQL Server Express hoặc SQL Server Express LocalDB để lưu dữ liệu. [Thông tin cài đặt LocalDB](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb).
+- SAP Crystal Reports runtime cho .NET Framework bản 64-bit để dùng trình xem báo cáo Crystal. Code đang tham chiếu động các assembly phiên bản `13.0.4000.0`. Khi không nạp được Crystal, màn hình báo cáo sử dụng phần xem trước của ứng dụng.
+- Inno Setup khi cần tạo bộ cài. [Trang tải chính thức](https://jrsoftware.org/inno-setup/downloads).
 
-\### DTOs
+## Chạy từ source
 
+### 1. Tải project
 
+Clone repository hoặc tải bằng **Code → Download ZIP** trên GitHub.
 
-Chứa các class dùng để truyền hoặc tổng hợp dữ liệu phục vụ cho nghiệp vụ và giao diện.
-
-
-
-DTO có thể lấy dữ liệu từ nhiều bảng khác nhau.
-
-
-
-Ví dụ:
-
-
-
-```text
-
-SachDangMuonDTO
-
-DashboardDTO
-
-GoiYSachDTO
-
+```powershell
+git clone https://github.com/thangndt201/QuanLyThuVien.git
+cd QuanLyThuVien
 ```
 
+### 2. Mở và build
 
+1. Mở `QuanLyThuVien.sln` bằng Visual Studio.
+2. Chọn `QLThuVien.GUI` làm **Startup Project**.
+3. Chuyển cấu hình sang **Release**.
+4. Chọn **Build → Rebuild Solution**.
+5. Nhấn **F5** hoặc **Ctrl + F5** để chạy ứng dụng.
 
-\### Enums
+File chạy sau khi build nằm tại `QLThuVien.GUI\bin\Release\QLThuVien.GUI.exe`.
 
+Có thể build Release x64 bằng lệnh sau trong **Developer PowerShell for VS 2022**, tại thư mục chứa solution.
 
-
-Chứa các giá trị trạng thái hoặc loại dữ liệu cố định để code dễ đọc và quản lý hơn.
-
-
-
-Ví dụ:
-
-
-
-```text
-
-TrangThaiBanSach
-
-TrangThaiDatTruoc
-
-LoaiPhat
-
+```powershell
+msbuild .\QuanLyThuVien.sln /t:Rebuild /p:Configuration=Release '/p:Platform=Any CPU' /p:PlatformTarget=x64 /p:Prefer32Bit=false /nologo /v:minimal
 ```
 
+### 3. Chuẩn bị database
 
+Trong `QLThuVien.GUI/App.config`, cấu hình mặc định sử dụng chế độ tự tìm kết nối.
 
-> \*\*Hiểu đơn giản:\*\* ET là nơi chứa các đối tượng dữ liệu được truyền qua lại giữa các tầng.
-
-
-
-\---
-
-
-
-\## 2. QLThuVien.DAL
-
-
-
-DAL (\*\*Data Access Layer\*\*) là tầng chịu trách nhiệm làm việc với database.
-
-
-
-\### Data
-
-
-
-Chứa các thành phần phục vụ việc kết nối và cấu hình Entity Framework Core với SQL Server.
-
-
-
-Ví dụ:
-
-
-
-```text
-
-QLThuVienDbContext.cs
-
+```xml
+<connectionStrings>
+  <add name="QLThuVienDB"
+       connectionString="AUTO"
+       providerName="System.Data.SqlClient" />
+</connectionStrings>
 ```
 
+Hai thiết lập trong phần `<appSettings>` xác định database và instance ưu tiên.
 
-
-\### Repositories
-
-
-
-Chứa các class thực hiện truy vấn và thao tác dữ liệu.
-
-
-
-Ví dụ sau này có thể có:
-
-
-
-```text
-
-DauSachDAL.cs
-
-BanSachDAL.cs
-
-DocGiaDAL.cs
-
-MuonSachDAL.cs
-
+```xml
+<add key="DatabaseName" value="QuanLyThuVien_DB" />
+<add key="DatabasePreferredServer" value=".\SQLEXPRESS" />
 ```
 
+Ứng dụng thử instance ưu tiên trước, sau đó mới tìm instance dự phòng phù hợp như `(localdb)\MSSQLLocalDB` khi cần. Kết nối tự động sử dụng Windows Authentication.
 
+Khi mở lần đầu, `DatabaseBootstrapper` tạo database, schema và dữ liệu khởi tạo nếu database chưa có hoặc còn trống. Với database đã có dữ liệu, ứng dụng áp dụng các migration còn thiếu. Tài khoản Windows chạy ứng dụng cần có quyền tạo database khi cài mới và quyền cập nhật schema khi nâng cấp.
 
-DAL chịu trách nhiệm các thao tác như:
+Nếu máy dùng instance khác, sửa `DatabasePreferredServer` cho đúng trước khi chạy. Các script phục vụ cơ chế này nằm trong `QLThuVien.DAL/CoSoDuLieu`.
 
+| File SQL | Vai trò |
+| --- | --- |
+| `QuanLyThuVien_schema.sql` | Định nghĩa cấu trúc database. |
+| `QuanLyThuVien_data.sql` | Dữ liệu khởi tạo cho database trống. |
+| `QuanLyThuVien_upgrade.sql` | Các migration nâng cấp schema. |
+| `QuanLyThuVien_bo_sung_du_lieu.sql` | Bổ sung dữ liệu thủ công cho database đã có dữ liệu. |
 
+Script bổ sung dữ liệu có các tham số `@DatabaseDich`, `@InstanceDich` và `@BSNgayCham` phục vụ lần triển khai cụ thể. Cần đối chiếu các tham số với môi trường thực tế trước khi chạy thủ công. Luồng khởi động ứng dụng sử dụng ba script schema, data và upgrade.
 
-\* Lấy dữ liệu
+### 4. Đăng nhập thử
 
-\* Thêm dữ liệu
+Dữ liệu khởi tạo có tài khoản quản trị sau để trải nghiệm các màn hình nghiệp vụ.
 
-\* Cập nhật dữ liệu
+| Tên đăng nhập | Mật khẩu khởi tạo | Vai trò |
+| --- | --- | --- |
+| `admin` | `Admin@123` | Quản trị viên |
 
-\* Xóa dữ liệu
+Thông tin này áp dụng cho database mới được tạo từ dữ liệu khởi tạo trong repository. Database đã sử dụng có thể đã thay đổi mật khẩu. Khi dùng dữ liệu thực tế, đổi mật khẩu quản trị qua chức năng tài khoản.
 
-\* Tìm kiếm
+Có thể chọn **Tra cứu sách nhanh** tại màn hình đăng nhập để trải nghiệm chế độ khách.
 
-\* Truy vấn database
+## Trợ lý AI
 
+Ứng dụng nhận diện chủ đề câu hỏi, kiểm tra phiên đăng nhập và quyền trước khi tra cứu. Hồ sơ cá nhân, thẻ, khoản phạt, phiếu nhập và các dữ liệu nghiệp vụ được xử lý bằng BUS/DAL trong ứng dụng.
 
+Với câu hỏi sách công khai, ứng dụng lấy kết quả từ database rồi có thể gửi danh mục sách đã chọn lọc đến dịch vụ AI để diễn đạt câu trả lời. Request này sử dụng dữ liệu sách công khai và câu hỏi định sẵn. Câu hỏi gốc, lịch sử hội thoại và dữ liệu hồ sơ cá nhân được xử lý trong ứng dụng.
 
-DAL không chịu trách nhiệm xử lý các quy tắc nghiệp vụ.
+| Người sử dụng | Phạm vi tra cứu |
+| --- | --- |
+| Khách | Sách, vị trí, khả năng mượn và quy định công khai. |
+| Độc giả | Thông tin công khai và hồ sơ, thẻ, sách đang mượn, lịch sử, khoản phạt của chính tài khoản đăng nhập. |
+| Nhân viên | Thông tin công khai và dữ liệu nghiệp vụ theo quyền được cấp. |
+| Quản trị viên | Các nhóm dữ liệu nghiệp vụ theo cơ chế nhận diện quản trị viên của hệ thống. |
 
+Người được phép cấu hình mở **Trợ lý AI → Cấu hình trợ lý AI**, nhập endpoint, tên mô hình, khóa API và kiểm tra kết nối. Source hiện cấu hình endpoint AI Box và mô hình `qwen3.6-flash`, khóa API để trống. Có thể dùng dịch vụ tương thích OpenAI Chat Completions theo cấu hình của người triển khai.
 
+Khi AI online tắt, chưa cấu hình hoặc kết nối thất bại, kết quả tra cứu sách được hiển thị trực tiếp từ dữ liệu thư viện. Trợ lý hoạt động ở chế độ chỉ đọc. Các thao tác lập phiếu, thu phạt, gia hạn và cập nhật tài khoản thực hiện tại màn hình nghiệp vụ.
 
-> \*\*Hiểu đơn giản:\*\* DAL là tầng lấy và lưu dữ liệu trong SQL Server.
+Trong ô nhập chat, **Enter** gửi tin nhắn và **Shift + Enter** xuống dòng. Khóa API được nhập ở máy chạy ứng dụng và cần được giữ riêng khi chia sẻ source.
 
+## Tạo bộ cài
 
+1. Build bản **Release**.
+2. Mở `QuanLyThuVien.iss` bằng **Inno Setup Compiler**.
+3. Chọn **Build → Compile**.
+4. Lấy bộ cài tại `App/Setup_QuanLyThuVien_x64.exe`.
 
-\---
+Thư mục cài đặt mặc định là `%LocalAppData%\Programs\QuanLyThuVien`. Máy chạy cần có môi trường .NET Framework và SQL Server phù hợp, cùng Crystal Reports runtime khi sử dụng trình xem Crystal.
 
+Các thao tác đóng gói được trình bày trong [hướng dẫn đóng gói](HuongDanDongGoi.md).
 
+## Nguồn gốc dự án
 
-\## 3. QLThuVien.BUS
-
-
-
-BUS (\*\*Business Logic Layer\*\*) là tầng xử lý các quy tắc và nghiệp vụ của hệ thống.
-
-
-
-Các class BUS được đặt trực tiếp trong project `QLThuVien.BUS`, không tạo thêm thư mục con.
-
-
-
-Khi các chức năng được xác định và phát triển, có thể bổ sung các class như:
-
-
-
-```text
-
-QLThuVien.BUS
-
-│
-
-├── DangNhapBUS.cs
-
-├── DauSachBUS.cs
-
-├── BanSachBUS.cs
-
-├── DocGiaBUS.cs
-
-├── MuonSachBUS.cs
-
-├── TraSachBUS.cs
-
-├── GiaHanBUS.cs
-
-├── DatTruocBUS.cs
-
-├── KhoanPhatBUS.cs
-
-├── BaoCaoBUS.cs
-
-└── GoiYSachBUS.cs
-
-```
-
-
-
-Các file trên sẽ được bổ sung dần theo những module thực tế của hệ thống.
-
-
-
-Ví dụ đối với chức năng mượn sách, BUS có thể xử lý:
-
-
-
-```text
-
-Kiểm tra thẻ độc giả còn hạn
-
-&#x20;       ↓
-
-Kiểm tra thẻ có bị khóa không
-
-&#x20;       ↓
-
-Kiểm tra số lượng sách đang mượn
-
-&#x20;       ↓
-
-Kiểm tra bản sách có khả dụng không
-
-&#x20;       ↓
-
-Kiểm tra sách có được phép mượn về không
-
-&#x20;       ↓
-
-Hợp lệ → gọi DAL để lưu dữ liệu mượn sách
-
-```
-
-
-
-> \*\*Hiểu đơn giản:\*\* BUS quyết định một nghiệp vụ có được thực hiện hay không và cách nghiệp vụ đó được xử lý.
-
-
-
-\---
-
-
-
-\## 4. QLThuVien.GUI
-
-
-
-Đây là project giao diện của hệ thống, được xây dựng bằng \*\*WPF\*\* và tổ chức theo hướng \*\*MVVM\*\*.
-
-
-
-\### Views
-
-
-
-Chứa các giao diện XAML mà người dùng nhìn thấy và thao tác.
-
-
-
-Ví dụ sau này có thể có:
-
-
-
-```text
-
-LoginWindow.xaml
-
-DauSachView.xaml
-
-MuonSachView.xaml
-
-...
-
-```
-
-
-
-\### ViewModels
-
-
-
-Là tầng trung gian giữa `View` và `BUS`.
-
-
-
-ViewModel quản lý:
-
-
-
-\* Dữ liệu hiển thị trên giao diện
-
-\* Dữ liệu người dùng nhập
-
-\* Command của các Button
-
-\* Trạng thái của giao diện
-
-
-
-Ví dụ:
-
-
-
-```text
-
-DauSachViewModel.cs
-
-MuonSachViewModel.cs
-
-...
-
-```
-
-
-
-\### Common
-
-
-
-Chứa các thành phần dùng chung cho GUI.
-
-
-
-Hiện tại gồm:
-
-
-
-```text
-
-BaseViewModel.cs
-
-RelayCommand.cs
-
-```
-
-
-
-\* `BaseViewModel`: hỗ trợ Data Binding và thông báo khi dữ liệu thay đổi.
-
-\* `RelayCommand`: hỗ trợ binding Command giữa View và ViewModel.
-
-
-
-\### Resources
-
-
-
-Chứa các tài nguyên giao diện dùng chung.
-
-
-
-Ví dụ:
-
-
-
-```text
-
-Styles.xaml
-
-Images
-
-Icons
-
-```
-
-
-
-Có thể sử dụng để quản lý:
-
-
-
-\* Style
-
-\* Màu sắc
-
-\* Font
-
-\* Hình ảnh
-
-\* Icon
-
-\* Giao diện dùng chung
-
-
-
-> \*\*Hiểu đơn giản:\*\* GUI là phần giao diện mà người dùng nhìn thấy và thao tác.
-
-
-
-\---
-
-
-
-\## Luồng hoạt động chung
-
-
-
-Hệ thống hoạt động theo luồng:
-
-
-
-```text
-
-View
-
-&#x20; ↓
-
-ViewModel
-
-&#x20; ↓
-
-BUS
-
-&#x20; ↓
-
-DAL
-
-&#x20; ↓
-
-SQL Server
-
-```
-
-
-
-Ví dụ đối với chức năng tìm kiếm sách:
-
-
-
-```text
-
-DauSachView
-
-&#x20;     ↓
-
-DauSachViewModel
-
-&#x20;     ↓
-
-DauSachBUS
-
-&#x20;     ↓
-
-DauSachDAL
-
-&#x20;     ↓
-
-SQL Server
-
-```
-
-
-
-Sau khi lấy được dữ liệu, kết quả sẽ được trả ngược lại để hiển thị trên giao diện.
-
-
-
-\---
-
-
-
-\## Quan hệ giữa các project
-
-
-
-```text
-
-QLThuVien.GUI
-
-&#x20;     ↓
-
-QLThuVien.BUS
-
-&#x20;     ↓
-
-QLThuVien.DAL
-
-&#x20;     ↓
-
-SQL Server
-
-```
-
-
-
-`QLThuVien.ET` chứa các đối tượng dữ liệu được sử dụng chung giữa các tầng.
-
-
-
-\### Quy tắc chính
-
-
-
-\*\*GUI không truy cập trực tiếp vào database.\*\*
-
-
-
-Các nghiệp vụ phải đi theo luồng:
-
-
-
-```text
-
-GUI → BUS → DAL → Database
-
-```
-
-
-
-Điều này giúp tách biệt giao diện, nghiệp vụ và xử lý dữ liệu, từ đó hệ thống dễ phát triển và bảo trì hơn.
-
-
-
-\---
-
-
-
-\## Công nghệ sử dụng
-
-
-
-\* C#
-
-\* WPF
-
-\* MVVM
-
-\* .NET
-
-\* Entity Framework Core
-
-\* LINQ
-
-\* SQL Server
-
-\* Git / GitHub
-
-
-
-\---
-
-
-
-\## Ghi chú phát triển
-
-
-
-Cấu trúc hiện tại mới là phần khung ban đầu của hệ thống.
-
-
-
-Các `View`, `ViewModel`, `BUS`, `DAL`, `DTO` và các thành phần khác sẽ được bổ sung dần khi nhóm xác định và triển khai từng module cụ thể.
-
-
-
+Đồ án Quản lý Thư viện của **Nhóm 13** được thực hiện theo mô hình ứng dụng desktop nhiều tầng. Repository được duy trì tại tài khoản GitHub **thangndt201** để lưu trữ và phát triển phiên bản hiện tại.

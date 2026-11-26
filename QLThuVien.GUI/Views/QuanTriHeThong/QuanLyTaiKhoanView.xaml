@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.QuanTriHeThong.QuanLyTaiKhoanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BrushBg}">
+    <UserControl.Resources>
+        <Style x:Key="AccountSubTabStyle" TargetType="TabItem">
+            <Setter Property="Foreground" Value="#475467"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="3,3"/>
+            <Setter Property="Padding" Value="15,9"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Pill" BorderThickness="1" BorderBrush="Transparent" Background="Transparent" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Pill" Property="Background" Value="#EFF6FF"/>
+                            <Setter TargetName="Pill" Property="BorderBrush" Value="#BFDBFE"/>
+                            <Setter Property="Foreground" Value="#175CD3"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pill" Property="BorderBrush" Value="#D0D5DD"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="0,14,0,0">
+        <TabControl Background="White" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Padding="10">
+            <TabItem Header="Độc giả" Style="{StaticResource AccountSubTabStyle}" IsSelected="True">
+                <ContentControl x:Name="ReaderAccountsHost" Margin="0,10,0,0"/>
+            </TabItem>
+            <TabItem Header="Nhân viên" Style="{StaticResource AccountSubTabStyle}">
+                <ContentControl x:Name="StaffAccountsHost" Margin="0,10,0,0"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

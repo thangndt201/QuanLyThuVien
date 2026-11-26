@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.QuanLyDocGia.TheThuVienView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <DataTemplate x:Key="CardComputedStatusTemplate">
+   <Border x:Name="B" Style="{StaticResource Badge}"><TextBlock x:Name="T" Style="{StaticResource BadgeText}" Text="{Binding TrangThaiHienThi}"/></Border>
+   <DataTemplate.Triggers>
+    <DataTrigger Binding="{Binding TrangThaiHienThi}" Value="Đang hoạt động"><Setter TargetName="B" Property="Background" Value="#ECFDF3"/><Setter TargetName="T" Property="Foreground" Value="#027A48"/></DataTrigger>
+    <DataTrigger Binding="{Binding TrangThaiHienThi}" Value="Bị khóa"><Setter TargetName="B" Property="Background" Value="#F2F4F7"/><Setter TargetName="T" Property="Foreground" Value="#B42318"/></DataTrigger>
+   </DataTemplate.Triggers>
+  </DataTemplate>
+ </UserControl.Resources>
+ <Grid Background="{StaticResource BrushBg}">
+  <Grid x:Name="ListPanel" Margin="24,20,24,20">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid><StackPanel><TextBlock Text="Thẻ thư viện" Style="{StaticResource PageTitle}"/><TextBlock Text="Quản lý thẻ của độc giả." Style="{StaticResource PageSubtitle}" Margin="0,5,0,0"/>
+   <Border Style="{StaticResource PageSignatureLineStyle}" Margin="0,8,0,12"/></StackPanel><Button HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource PrimaryButton}" Height="42" Click="BtnCap_Click" Content="+ Cấp thẻ"/></Grid>
+   <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="12" Margin="0,16,0,0">
+    <TabControl x:Name="Tabs">
+     <TabItem Header="Thẻ độc giả" Style="{StaticResource ContentTabStyle}"><Grid Margin="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="170"/><ColumnDefinition Width="12"/><ColumnDefinition Width="180"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="TxtSearch" Height="42" Style="{StaticResource FilterTextBoxStyle}" Padding="14,8" VerticalContentAlignment="Center" TextChanged="TxtSearch_TextChanged" KeyDown="TxtSearch_KeyDown" ToolTip="Tìm số thẻ / mã độc giả / tên độc giả..."/>
+       <ComboBox x:Name="CboTrangThai" Grid.Column="2" Height="42" Style="{StaticResource FilterComboBoxStyle}" FontWeight="Normal" SelectedIndex="0" SelectionChanged="Filter_SelectionChanged"><ComboBoxItem Content="Tất cả trạng thái"/><ComboBoxItem Content="Đang hoạt động"/><ComboBoxItem Content="Bị khóa"/></ComboBox>
+       <ComboBox x:Name="CboThoiHan" Grid.Column="4" Height="42" Style="{StaticResource FilterComboBoxStyle}" FontWeight="Normal" SelectedIndex="0" SelectionChanged="Filter_SelectionChanged"><ComboBoxItem Content="Tất cả thời hạn"/><ComboBoxItem Content="Sắp hết hạn 7 ngày"/><ComboBoxItem Content="Sắp hết hạn 30 ngày"/><ComboBoxItem Content="Đã hết hạn"/></ComboBox>
+       <StackPanel Grid.Column="6" Orientation="Horizontal"><Button Style="{StaticResource SecondaryButton}" Content="Xóa bộ lọc" Height="42" Click="BtnReset_Click"/></StackPanel>
+      </Grid>
+      <Grid Grid.Row="1">
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <Border Style="{StaticResource ListToolbarStyle}">
+        <StackPanel Orientation="Horizontal">
+         <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{StaticResource BrushPurple}" Margin="0,0,9,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="TxtSummary" Style="{StaticResource ModuleSummaryStyle}" Text="0 thẻ thư viện" VerticalAlignment="Center"/>
+        </StackPanel>
+       </Border>
+       <Grid Grid.Row="1"><DataGrid x:Name="GridData" BorderThickness="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MouseDoubleClick="GridData_MouseDoubleClick"><DataGrid.Columns>
+       <DataGridTextColumn Header="Số thẻ" Binding="{Binding SoThe}" ElementStyle="{StaticResource CellCode}" Width="120"/><DataGridTextColumn Header="Mã độc giả" Binding="{Binding MaDocGia}" Width="110"/><DataGridTextColumn Header="Độc giả" Binding="{Binding HoTen}" FontWeight="SemiBold" Width="*"/><DataGridTextColumn Header="Ngày cấp" Binding="{Binding NgayCap, StringFormat=dd/MM/yyyy}" Width="110"/><DataGridTextColumn Header="Ngày hết hạn" Binding="{Binding NgayHetHan, StringFormat=dd/MM/yyyy}" Width="120"/><DataGridTemplateColumn Header="Trạng thái" CellTemplate="{StaticResource CardComputedStatusTemplate}" Width="130"/><DataGridTextColumn Header="Ghi chú" Binding="{Binding GhiChu}" Width="1.2*"/>
+       <DataGridTemplateColumn Header="Thao tác" Width="82" HeaderStyle="{StaticResource DataGridActionHeaderStyle}"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="" Style="{StaticResource DataGridActionButtonStyle}" Foreground="#334155" Click="RowActions_Click" ToolTip="Thao tác"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+      </DataGrid.Columns></DataGrid><StackPanel x:Name="EmptyCards" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="Không tìm thấy thẻ phù hợp với bộ lọc hiện tại." FontSize="17" FontWeight="SemiBold"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0"><Button Content="Xóa bộ lọc" Style="{StaticResource SecondaryButton}" Click="BtnReset_Click"/><Button Content="+ Cấp thẻ" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="BtnCap_Click"/></StackPanel></StackPanel></Grid></Grid>
+      <ContentControl x:Name="PagerHost" Grid.Row="2" Margin="0,8,0,0"/>
+     </Grid></TabItem>
+     <TabItem Header="Lịch sử thẻ" Style="{StaticResource ContentTabStyle}"><Grid Margin="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Margin="0,0,0,12">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="160"/><ColumnDefinition Width="12"/><ColumnDefinition Width="150"/><ColumnDefinition Width="12"/><ColumnDefinition Width="150"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="TxtHistorySearch" Height="42" Style="{StaticResource FilterTextBoxStyle}" Padding="14,8" VerticalContentAlignment="Center" ToolTip="Tìm độc giả / số thẻ..."/>
+        <ComboBox x:Name="CboHanhDong" Grid.Column="2" Height="42" Style="{StaticResource FilterComboBoxStyle}" FontWeight="Normal" SelectedIndex="0"><ComboBoxItem Content="Tất cả hành động"/><ComboBoxItem Content="Cấp thẻ"/><ComboBoxItem Content="Gia hạn"/><ComboBoxItem Content="Khóa thẻ"/><ComboBoxItem Content="Mở khóa"/></ComboBox>
+        <DatePicker x:Name="DpTuNgay" Grid.Column="4" Height="42" Style="{StaticResource FilterDatePickerStyle}" Language="vi-VN" SelectedDateFormat="Short" SelectedDateChanged="HistoryDate_Changed" ToolTip="Chọn Từ ngày bằng lịch. Nhấn Delete để xóa."/>
+        <DatePicker x:Name="DpDenNgay" Grid.Column="6" Height="42" Style="{StaticResource FilterDatePickerStyle}" Language="vi-VN" SelectedDateFormat="Short" SelectedDateChanged="HistoryDate_Changed" ToolTip="Chọn Đến ngày bằng lịch. Nhấn Delete để xóa."/>
+        <Button Grid.Column="8" Style="{StaticResource SecondaryButton}" Content="Lọc lịch sử" Height="42" Click="BtnHistoryFilter_Click"/>
+       </Grid>
+       <TextBlock x:Name="TxtHistoryDateError" Style="{StaticResource InlineValidationErrorTextStyle}" Text="Từ ngày không được lớn hơn Đến ngày." Visibility="Collapsed" Margin="344,5,0,0"/>
+      </StackPanel>
+      <Grid Grid.Row="1"><DataGrid x:Name="GridHistory" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"><DataGrid.Columns>
+       <DataGridTextColumn Header="Thời gian" Binding="{Binding ThoiGianThucHien, StringFormat=dd/MM/yyyy HH:mm}" Width="135"/><DataGridTextColumn Header="Số thẻ" Binding="{Binding SoThe}" ElementStyle="{StaticResource CellCode}"/><DataGridTextColumn Header="Mã độc giả" Binding="{Binding MaDocGia}"/><DataGridTextColumn Header="Độc giả" Binding="{Binding HoTen}" FontWeight="SemiBold" Width="*"/><DataGridTemplateColumn Header="Hành động" CellTemplate="{StaticResource TplHanhDongThe}" Width="115"/><DataGridTextColumn Header="Hạn cũ" Binding="{Binding NgayHetHanCu, StringFormat=dd/MM/yyyy}"/><DataGridTextColumn Header="Hạn mới" Binding="{Binding NgayHetHanMoi, StringFormat=dd/MM/yyyy}"/><DataGridTextColumn Header="Trạng thái cũ" Binding="{Binding TrangThaiCuText}"/><DataGridTextColumn Header="Trạng thái mới" Binding="{Binding TrangThaiMoiText}"/><DataGridTextColumn Header="Lý do" Binding="{Binding LyDo}" Width="1.2*"/><DataGridTextColumn Header="Người thực hiện" Binding="{Binding NguoiThucHien}" Width="130"/>
+      </DataGrid.Columns></DataGrid><StackPanel x:Name="EmptyHistory" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="Chưa có lịch sử thay đổi thẻ." FontSize="17" FontWeight="SemiBold"/></StackPanel></Grid>
+      <TextBlock x:Name="TxtHistoryStatus" Grid.Row="2" Margin="4,10,0,0" Foreground="{StaticResource BrushMuted}"/>
+     </Grid></TabItem>
+    </TabControl>
+   </Border>
+  </Grid>
+
+  <ScrollViewer x:Name="DetailPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,18,24,20">
+   <StackPanel>
+    <Button Style="{StaticResource BackNavigationButtonStyle}" HorizontalAlignment="Left" Click="BtnBack_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72B;" FontFamily="{StaticResource IconFont}" FontSize="13" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="Quay lại" VerticalAlignment="Center"/></StackPanel></Button>
+    <Grid x:Name="CardDetailHeader" Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel x:Name="CardHeading"><TextBlock Text="CHI TIẾT THẺ THƯ VIỆN" Style="{StaticResource DetailPageTitleStyle}"/><TextBlock Text="Thông tin thẻ và hồ sơ độc giả liên quan." Style="{StaticResource DetailLabelStyle}" Margin="0,6,0,8"/><Border x:Name="CardBadge" Style="{StaticResource DetailStatusBadgeStyle}"><TextBlock x:Name="TxtCardStatus" FontWeight="SemiBold" FontSize="12"/></Border></StackPanel>
+     <WrapPanel x:Name="CardActions" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top"><Button Style="{StaticResource SecondaryButton}" Content="Gia hạn thẻ" Height="38" Margin="0,0,8,8" Click="BtnGiaHan_Click"/><Button x:Name="BtnStatusAction" Style="{StaticResource DangerOutlineButton}" Height="38" Click="BtnStatusAction_Click"/></WrapPanel>
+    </Grid>
+    <Grid x:Name="CardDetailColumns" SizeChanged="CardDetailColumns_SizeChanged"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border x:Name="CardInfo" Style="{StaticResource DetailSectionCardStyle}" Margin="0,0,8,16"><StackPanel>
+      <TextBlock Text="THÔNG TIN THẺ" Style="{StaticResource DetailSectionTitleStyle}"/>
+      <TextBlock Text="Số thẻ" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DSoThe" Style="{StaticResource SelectableTextValueStyle}" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"/>
+      <TextBlock Text="Ngày cấp" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DNgayCap" Style="{StaticResource SelectableTextValueStyle}" Margin="0,0,0,16"/>
+      <TextBlock Text="Ngày hết hạn" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DNgayHetHan" Style="{StaticResource SelectableTextValueStyle}" Margin="0,0,0,16"/>
+      <TextBlock Text="Trạng thái" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DTrangThai" Style="{StaticResource SelectableTextValueStyle}" Margin="0,0,0,16"/>
+      <TextBlock Text="Người cấp" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DNguoiCap" Style="{StaticResource SelectableTextValueStyle}" Margin="0,0,0,16"/>
+      <TextBlock Text="Ghi chú" Style="{StaticResource DetailLabelStyle}"/><TextBox x:Name="DGhiChu" Style="{StaticResource SelectableTextValueStyle}"/>
+     </StackPanel></Border>
+     <Border x:Name="CardReader" Grid.Column="1" Style="{StaticResource DetailSectionCardStyle}" Margin="8,0,0,16"><StackPanel>
+      <TextBlock Text="ĐỘC GIẢ" Style="{StaticResource DetailSectionTitleStyle}"/>
+      <TextBox x:Name="DHoTen" Style="{StaticResource SelectableTextValueStyle}" FontSize="20" FontWeight="SemiBold"/>
+      <TextBox x:Name="DMaDocGia" Style="{StaticResource SelectableTextValueStyle}" Margin="0,6,0,10"/>
+      <Button Content="Xem hồ sơ độc giả →" Style="{StaticResource DetailLinkButtonStyle}" Click="BtnReaderProfile_Click"/>
+     </StackPanel></Border>
+    </Grid>
+   </StackPanel>
+  </ScrollViewer>
+ </Grid>
+</UserControl>

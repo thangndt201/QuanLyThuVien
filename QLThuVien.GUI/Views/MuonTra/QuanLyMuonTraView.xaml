@@ -1,0 +1,79 @@
+<UserControl x:Class="QLThuVien.GUI.Views.MuonTra.QuanLyMuonTraView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{StaticResource BrushBg}">
+ <Grid x:Name="WorkspaceRoot" Background="{StaticResource BrushBg}" ClipToBounds="True" SizeChanged="WorkspaceRoot_SizeChanged">
+ <Grid Margin="24,16,24,20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid Margin="0,0,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel>
+    <TextBlock Text="QUẢN LÝ MƯỢN - TRẢ" Style="{StaticResource PageTitleStyle}"/>
+    <TextBlock Text="Theo dõi toàn bộ vòng đời giao dịch mượn sách." Style="{StaticResource PageSubtitleStyle}"/>
+    <Border Style="{StaticResource PageSignatureLineStyle}"/>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top"><Button x:Name="BtnCreateLoan" Content="+ Lập phiếu mượn" Style="{StaticResource PrimaryButton}" Click="BtnCreateLoan_Click"/></StackPanel>
+  </Grid>
+  <Grid Grid.Row="1">
+   <TabControl x:Name="WorkspaceTabs">
+    <TabItem x:Name="OpenLoansTab" Header="Đang mượn" Style="{StaticResource SegmentedTabStyle}">
+     <ContentControl x:Name="OpenLoansHost" Margin="0,10,0,0"/>
+    </TabItem>
+    <TabItem x:Name="HistoryTab" Header="Lịch sử giao dịch" Style="{StaticResource SegmentedTabStyle}">
+     <ContentControl x:Name="HistoryHost" Margin="0,10,0,0"/>
+    </TabItem>
+   </TabControl>
+
+
+  </Grid>
+ </Grid>
+ <!-- Same layered backdrop + TranslateTransform pattern as DauSachListView.BuildSlide. -->
+ <Grid x:Name="LoanSlideLayer" Panel.ZIndex="20" Visibility="Collapsed" Background="Transparent"
+       PreviewKeyDown="LoanSlideLayer_PreviewKeyDown">
+  <Border x:Name="LoanSlideBackdrop" Background="#690C182B" Opacity="0"
+          MouseLeftButtonDown="LoanSlideBackdrop_MouseLeftButtonDown"/>
+  <Border x:Name="LoanSlidePanel" HorizontalAlignment="Right" Background="White"
+          BorderBrush="#D0D5DD" BorderThickness="1,0,0,0" Width="820">
+   <Border.Effect><DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="-3" Opacity="0.17"/></Border.Effect>
+   <Border.RenderTransform><TranslateTransform x:Name="LoanSlideOffset" X="1200"/></Border.RenderTransform>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="#142F54" Padding="20,15" Grid.Row="0">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button Grid.Column="0" Content="←" Width="38" Height="38" FontSize="22" VerticalAlignment="Center"
+              Foreground="White" Background="Transparent" BorderThickness="0" Cursor="Hand"
+              Style="{StaticResource NavyHeaderIconButtonStyle}"
+              ToolTip="Trở về danh sách" Click="LoanSlideBack_Click"/>
+      <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+       <TextBlock Text="LẬP PHIẾU MƯỢN" FontSize="20" FontFamily="Georgia" FontWeight="Bold" Foreground="White"/>
+       <TextBlock Text="Chọn độc giả/thẻ và các bản sách theo quy định thư viện."
+                  Foreground="#DEE8F6" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="2" Content="×" FontSize="23" Width="38" Height="38"
+              Foreground="White" Background="Transparent" BorderThickness="0" Cursor="Hand"
+              Style="{StaticResource NavyHeaderIconButtonStyle}"
+              ToolTip="Đóng panel" Click="LoanSlideClose_Click"/>
+     </Grid>
+    </Border>
+    <!-- MuonSachView.CreatePage already owns the single body ScrollViewer. -->
+    <ContentControl x:Name="LoanSlideBody" Grid.Row="1" Background="{StaticResource BrushBg}"/>
+    <Border Grid.Row="2" Background="#F3F6FA" BorderBrush="#DCE3ED" BorderThickness="0,1,0,0" Padding="16,11">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+       <TextBlock x:Name="LoanSlideSummaryCount" Text="0 cuốn" FontWeight="SemiBold" Foreground="#344054"/>
+       <TextBlock x:Name="LoanSlideSummaryDue" Text="Hạn trả dự kiến: —" Foreground="#667085" FontSize="11.5" Margin="0,3,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="Hủy" Style="{StaticResource SecondaryButton}" Height="42"
+              Margin="0,0,9,0" Click="LoanSlideCancel_Click"/>
+      <Button x:Name="LoanSlideSubmit" Grid.Column="2" Content="Xác nhận mượn"
+              Style="{StaticResource PrimaryButton}" Height="42" Click="LoanSlideSubmit_Click"/>
+     </Grid>
+    </Border>
+   </Grid>
+  </Border>
+ </Grid>
+ </Grid>
+</UserControl>
+

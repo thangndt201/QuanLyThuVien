@@ -1,0 +1,49 @@
+<UserControl x:Class="QLThuVien.GUI.Views.MuonTra.KhoanPhatView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Background="{StaticResource BrushBg}"><Grid Margin="24,20"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel><TextBlock Text="Khoản phạt" Style="{StaticResource PageTitle}"/><TextBlock Text="Theo dõi, tra cứu và thanh toán khoản phạt/bồi thường phát sinh từ nghiệp vụ trả sách theo quy định thư viện." Style="{StaticResource PageSubtitle}" Margin="0,4,0,14"/>
+   <Border Style="{StaticResource PageSignatureLineStyle}" Margin="0,8,0,12"/></StackPanel>
+  <TabControl Grid.Row="1" x:Name="TabsStatus" SelectionChanged="FilterChanged" Margin="0,0,0,12"><TabItem Header="Tất cả" IsSelected="True"/><TabItem Header="Chưa thanh toán"/><TabItem Header="Đã thanh toán"/></TabControl>
+  <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="190"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<Grid>
+        <TextBox x:Name="TxtSearch" Style="{StaticResource FilterTextBoxStyle}" ToolTip="Tìm mã phạt, độc giả, thẻ, phiếu, sách..." TextChanged="FilterChanged"/>
+        <TextBlock Text="Tìm mã phạt, độc giả, thẻ, phiếu, sách..." Margin="13,0,0,0" Foreground="#98A2B3" IsHitTestVisible="False" VerticalAlignment="Center" FontSize="13">
+         <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=TxtSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+         </Style></TextBlock.Style>
+        </TextBlock>
+       </Grid>
+   <ComboBox Grid.Column="2" x:Name="CboType" Style="{StaticResource FilterComboBoxStyle}" SelectionChanged="FilterChanged"><ComboBoxItem Content="Tất cả loại" IsSelected="True"/><ComboBoxItem Content="Quá hạn" Tag="1"/><ComboBoxItem Content="Hư hỏng nhẹ" Tag="2"/><ComboBoxItem Content="Hư hỏng nặng" Tag="3"/><ComboBoxItem Content="Mất sách" Tag="4"/></ComboBox>
+   <Button Grid.Column="4" Content="Xóa bộ lọc" Style="{StaticResource SecondaryButton}" Height="42" Click="Clear_Click"/>
+  </Grid></Border>
+  <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Border Style="{StaticResource ListToolbarStyle}">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{StaticResource BrushOrange}" Margin="0,0,9,0" VerticalAlignment="Center"/>
+      <TextBlock x:Name="TxtSummary" Style="{StaticResource ModuleSummaryStyle}" Text="0 khoản phạt" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Border>
+    <Grid Grid.Row="1">
+     <DataGrid x:Name="GridData" BorderThickness="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MouseDoubleClick="GridData_MouseDoubleClick">
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="Mã khoản phạt" Binding="{Binding MaKhoanPhat}" ElementStyle="{StaticResource CellCode}" Width="120"/>
+    <DataGridTextColumn Header="Độc giả" Binding="{Binding HoTen}" Width="150"/>
+    <DataGridTextColumn Header="Sách" Binding="{Binding TieuDe}" Width="*" MinWidth="180"/>
+    <DataGridTextColumn Header="Mã bản" Binding="{Binding MaBanSach}" ElementStyle="{StaticResource CellCode}" Width="105"/>
+    <DataGridTemplateColumn Header="Loại phạt" Width="125" CellTemplate="{StaticResource TplLoaiPhat}"/>
+    <DataGridTextColumn Header="Ngày phát sinh" Binding="{Binding NgayTao, StringFormat=dd/MM/yyyy}" Width="110"/>
+    <DataGridTextColumn Header="Số tiền" Binding="{Binding SoTien, StringFormat='{}{0:#,##0} đ'}" ElementStyle="{StaticResource CellMoney}" Width="120"/>
+    <DataGridTemplateColumn Header="Trạng thái" Width="130" CellTemplate="{StaticResource TplTrangThaiPhat}"/>
+    <DataGridTemplateColumn Header="Thao tác" Width="82" HeaderStyle="{StaticResource DataGridActionHeaderStyle}"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="" Style="{StaticResource DataGridActionButtonStyle}" Click="More_Click" ToolTip="Thao tác"><Button.ContextMenu><ContextMenu><MenuItem Header="Xem chi tiết" Click="DetailMenu_Click"/><MenuItem Header="Thanh toán" Click="PayMenu_Click"/></ContextMenu></Button.ContextMenu></Button></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+   </DataGrid.Columns>
+     </DataGrid>
+     <TextBlock x:Name="EmptyText" Text="Không có khoản phạt phù hợp." Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </Grid>
+   </Grid>
+  </Border>
+  <ContentControl x:Name="PagerHost" Grid.Row="4" Margin="0,10,0,0"/>
+ </Grid></Grid>
+</UserControl>
+

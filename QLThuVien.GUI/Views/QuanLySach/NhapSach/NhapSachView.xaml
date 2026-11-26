@@ -1,0 +1,81 @@
+<UserControl x:Class="QLThuVien.GUI.Views.QuanLySach.NhapSachView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{StaticResource BrushBg}">
+        <Grid Margin="24,20,24,20">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+            <Border Style="{StaticResource CardBorder}" Padding="22" Margin="0,0,0,16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                        <Border Style="{StaticResource IconBadge}">
+                            <TextBlock Text="&#xE896;" Style="{StaticResource IconGlyph}" FontSize="16" Foreground="{StaticResource BrushAccent}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Phiếu nhập sách" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource BrushText}"/>
+                            <TextBlock Text="Mỗi cuốn nhập vào sẽ tự sinh một bản sách mới trong kho." FontSize="12" Foreground="{StaticResource BrushMuted}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="1.4*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Mã phiếu nhập" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtMa"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Nhà cung cấp" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtNcc"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Đầu sách" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="CboDauSach" Height="44" DisplayMemberPath="Text" SelectedValuePath="Id"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="1.4*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Số lượng" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtSoLuong" Text="1"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Đơn giá (VNĐ)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtDonGia" Text="0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Ghi chú" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtGhiChu"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button HorizontalAlignment="Right" Style="{StaticResource PrimaryButton}" Height="42" Margin="0,18,0,0" Click="BtnNhap_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,0,8,0" Foreground="White" VerticalAlignment="Center"/>
+                            <TextBlock Text="Nhập sách vào kho" Foreground="White"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="0">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Padding="20,14" BorderBrush="{StaticResource BrushBorder}" BorderThickness="0,0,0,1">
+                        <TextBlock Text="Lịch sử phiếu nhập" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource BrushText}"/>
+                    </Border>
+                    <DataGrid x:Name="GridData" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Mã phiếu nhập" Binding="{Binding MaPhieuNhap}" ElementStyle="{StaticResource CellCode}"/>
+                                <DataGridTextColumn Header="Ngày nhập" Binding="{Binding NgayNhap, StringFormat=dd/MM/yyyy}"/>
+                                <DataGridTextColumn Header="Nhà cung cấp" Binding="{Binding NhaCungCap}"/>
+                                <DataGridTextColumn Header="Đầu sách" Binding="{Binding TieuDe}" Width="*"/>
+                                <DataGridTextColumn Header="Số lượng" Binding="{Binding SoLuong}"/>
+                                <DataGridTextColumn Header="Đơn giá" Binding="{Binding DonGia, StringFormat='{}{0:#,##0} đ'}" ElementStyle="{StaticResource CellMoney}"/>
+                                <DataGridTextColumn Header="Tổng tiền" Binding="{Binding TongTien, StringFormat='{}{0:#,##0} đ'}" ElementStyle="{StaticResource CellMoney}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

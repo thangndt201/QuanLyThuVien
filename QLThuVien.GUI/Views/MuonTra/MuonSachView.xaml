@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.MuonTra.MuonSachView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid x:Name="RootLayout" Background="{StaticResource BrushBg}" Margin="24,20">
+  <Grid x:Name="ListPage">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <StackPanel x:Name="ListHeader"><TextBlock Text="Mượn sách" Style="{StaticResource PageTitle}"/><TextBlock Text="Theo dõi các sách hiện đang được độc giả mượn." Style="{StaticResource PageSubtitle}" Margin="0,4,0,16"/>
+   <Border Style="{StaticResource PageSignatureLineStyle}" Margin="0,8,0,12"/></StackPanel>
+   <StackPanel x:Name="ListActions" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+    <Button Content="+ Lập phiếu mượn" Style="{StaticResource PrimaryButton}" Click="CreateLoan_Click"/>
+   </StackPanel>
+    <Grid Grid.Row="2" MinHeight="350">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Border Style="{StaticResource CardBorder}" Padding="14,12" Margin="0,0,0,12">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="158"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+<Grid>
+        <TextBox x:Name="TxtLoanSearch" Style="{StaticResource FilterTextBoxStyle}" ToolTip="Tìm mã phiếu, độc giả, thẻ, sách, mã bản..." TextChanged="LoanFilter_Changed"/>
+        <TextBlock Text="Tìm mã phiếu, độc giả, thẻ, sách, mã bản..." Margin="13,0,0,0" Foreground="#98A2B3" IsHitTestVisible="False" VerticalAlignment="Center" FontSize="13">
+         <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=TxtLoanSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+         </Style></TextBlock.Style>
+        </TextBlock>
+       </Grid>
+       <ComboBox Grid.Column="1" x:Name="CboDueFilter" Margin="10,0,0,0" Style="{StaticResource FilterComboBoxStyle}" SelectionChanged="LoanFilter_Changed"><ComboBoxItem Content="Tất cả" IsSelected="True"/><ComboBoxItem Content="Còn hạn"/><ComboBoxItem Content="Sắp đến hạn"/><ComboBoxItem Content="Quá hạn"/></ComboBox>
+       <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0"><Button Content="Xóa bộ lọc" Style="{StaticResource SecondaryButton}" Click="ClearLoans_Click"/><TextBlock x:Name="TxtLoanCount" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource BrushMuted}"/></StackPanel>
+      </Grid>
+     </Border>
+     <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="0">
+      <DockPanel LastChildFill="True">
+       <Border DockPanel.Dock="Top" Style="{StaticResource ListToolbarStyle}">
+        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="#0F9F8F" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock x:Name="TxtLoanSummary" Style="{StaticResource ModuleSummaryStyle}" Text="0 phiếu đang mượn" VerticalAlignment="Center"/></StackPanel>
+       </Border>
+       <ContentControl x:Name="LoanPaginationHost" DockPanel.Dock="Bottom"/>
+       <Grid>
+        <DataGrid x:Name="GridLoans" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" SelectionChanged="GridLoans_SelectionChanged" MouseDoubleClick="GridLoans_MouseDoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" EnableRowVirtualization="True">
+         <DataGrid.Columns>
+          <DataGridTextColumn Header="Mã phiếu" Binding="{Binding MaPhieuMuon}" ElementStyle="{StaticResource CellCode}" Width="110"/>
+          <DataGridTextColumn Header="Độc giả" Binding="{Binding HoTen}" Width="*" MinWidth="180"/>
+          <DataGridTextColumn Header="Ngày mượn" Binding="{Binding NgayMuon, StringFormat=dd/MM/yyyy}" Width="116"/>
+          <DataGridTextColumn Header="Số sách" Binding="{Binding SoSachHienThi}" Width="112"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="ToolTip" Value="Số bản còn đang mượn / Tổng số bản của phiếu"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontWeight" Value="SemiBold"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+          <DataGridTextColumn Header="Hạn trả gần nhất" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}" Width="150"/>
+          <DataGridTemplateColumn Header="Trạng thái" CellTemplate="{StaticResource TplTrangThaiHanMuon}" Width="118"/>
+          <DataGridTemplateColumn Header="Thao tác" Width="70" HeaderStyle="{StaticResource DataGridActionHeaderStyle}"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Style="{StaticResource DataGridActionButtonStyle}" Click="LoanMore_Click" ToolTip="Thao tác giao dịch"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+         </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="EmptyLoans" Text="Không có phiếu mượn phù hợp." Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" IsHitTestVisible="False"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+    </Grid>
+  </Grid>
+  <ScrollViewer x:Name="CreatePage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+   <StackPanel>
+    <Button x:Name="CreateBackButton" HorizontalAlignment="Left" Style="{StaticResource BackNavigationButtonStyle}" Click="BackLoans_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72B;" FontFamily="{StaticResource IconFont}" FontSize="13" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="Quay lại" VerticalAlignment="Center"/></StackPanel></Button>
+    <TextBlock x:Name="CreateTitle" Text="Lập phiếu mượn" Style="{StaticResource PageTitle}" Margin="0,8,0,0"/>
+    <TextBlock x:Name="CreateSubtitle" Text="Chọn độc giả, thêm sách và xác nhận một lần. Hạn trả tự tính theo quy định thư viện." Style="{StaticResource PageSubtitle}" Margin="0,4,0,18"/>
+    <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,0,16">
+     <StackPanel>
+      <TextBlock Text="1. ĐỘC GIẢ" Style="{StaticResource SectionTitle}"/>
+      <TextBlock Text="Độc giả / Thẻ *" Style="{StaticResource FieldLabel}" Margin="0,12,0,0"/>
+      <ComboBox x:Name="CboReader" Style="{StaticResource ReaderDialogComboBoxStyle}" DisplayMemberPath="HienThi" SelectedValuePath="TheDocGiaId" SelectionChanged="CboReader_SelectionChanged"/>
+      <Border Margin="0,14,0,0" Padding="14" CornerRadius="8" Background="#F8FAFC" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="Độc giả" Style="{StaticResource HintText}"/><TextBox x:Name="TxtReaderName" Text="—" Style="{StaticResource SelectableTextValueStyle}" FontWeight="SemiBold"/></StackPanel>
+        <StackPanel Grid.Column="1"><TextBlock Text="Thẻ / Hạn thẻ" Style="{StaticResource HintText}"/><TextBox x:Name="TxtCardInfo" Text="—" Style="{StaticResource SelectableTextValueStyle}"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="Đang mượn" Style="{StaticResource HintText}"/><TextBox x:Name="TxtBorrowCount" Text="—" Style="{StaticResource SelectableTextValueStyle}"/></StackPanel>
+        <StackPanel Grid.Column="3"><TextBlock Text="Khoản phạt" Style="{StaticResource HintText}"/><TextBox x:Name="TxtFineInfo" Text="—" Style="{StaticResource SelectableTextValueStyle}"/></StackPanel>
+       </Grid>
+      </Border>
+      <TextBlock x:Name="TxtReaderWarning" Foreground="{StaticResource BrushRed}" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/>
+     </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,0,16">
+     <StackPanel>
+      <TextBlock Text="2. SÁCH MƯỢN" Style="{StaticResource SectionTitle}"/>
+      <Grid Margin="0,12,0,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="Tìm bản sách theo tên" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CboBook" Style="{StaticResource ReaderDialogComboBoxStyle}" DisplayMemberPath="HienThi" SelectedValuePath="BanSachId"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Nhập barcode hoặc mã bản sách" Style="{StaticResource FieldLabel}"/><TextBox x:Name="TxtBarcode" Style="{StaticResource FilterTextBoxStyle}" Height="42" ToolTip="Nhập barcode hoặc mã bản..." KeyDown="TxtBarcode_KeyDown"/></StackPanel>
+       <Button Grid.Column="4" Content="+ Thêm sách" Style="{StaticResource PrimaryButton}" Height="42" VerticalAlignment="Bottom" Click="BtnAddBook_Click"/>
+      </Grid>
+      <DataGrid x:Name="GridDraft" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MaxHeight="260">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Mã bản" Binding="{Binding MaBanSach}" ElementStyle="{StaticResource CellCode}"/>
+        <DataGridTextColumn Header="Tên sách" Binding="{Binding TieuDe}" Width="*" MinWidth="220"/>
+        <DataGridTextColumn Header="Vị trí" Binding="{Binding ViTri}" Width="180"/>
+        <DataGridTextColumn Header="Hạn trả" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}" Width="110"/>
+        <DataGridTemplateColumn Header="Thao tác" Width="82" HeaderStyle="{StaticResource DataGridActionHeaderStyle}"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="" Style="{StaticResource DataGridActionButtonStyle}" Click="DraftMore_Click" ToolTip="Thao tác"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+       </DataGrid.Columns>
+      </DataGrid>
+      <DockPanel x:Name="CreateInlineFooter" Margin="0,14,0,0"><StackPanel DockPanel.Dock="Left"><TextBlock x:Name="TxtDraftCount" Text="0 cuốn" FontWeight="SemiBold"/><TextBox x:Name="TxtDueDate" Text="Hạn trả dự kiến: —" Style="{StaticResource SelectableTextValueStyle}" Foreground="{StaticResource BrushMuted}" FontSize="12" Margin="0,4,0,0"/></StackPanel><Button x:Name="BtnCreateConfirm" HorizontalAlignment="Right" DockPanel.Dock="Right" Content="Xác nhận mượn" Style="{StaticResource PrimaryButton}" Height="42" Click="BtnConfirmBorrow_Click"/></DockPanel>
+      <TextBlock Text="Ghi chú" Style="{StaticResource FieldLabel}" Margin="0,12,0,0"/><TextBox x:Name="TxtNote" Height="58" AcceptsReturn="True" TextWrapping="Wrap"/>
+     </StackPanel>
+    </Border>
+
+
+   </StackPanel>
+  </ScrollViewer>
+  <StackPanel x:Name="SuccessPage" Visibility="Collapsed" VerticalAlignment="Top">
+   <TextBlock Text="✓ Lập phiếu mượn thành công." Style="{StaticResource PageTitle}"/>
+   <TextBox x:Name="TxtBorrowSuccess" Style="{StaticResource SelectableTextValueStyle}" TextWrapping="Wrap" Margin="0,14,0,24"/>
+   <WrapPanel><Button Content="Mở chi tiết phiếu" Style="{StaticResource PrimaryButton}" Click="Receipt_Click"/>
+    <Button Content="Quay về danh sách đang mượn" Style="{StaticResource SecondaryButton}" Margin="12,0,0,0" Click="BackLoans_Click"/></WrapPanel>
+  </StackPanel>
+ </Grid>
+</UserControl>

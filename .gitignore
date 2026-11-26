@@ -20,3 +20,8 @@ TestResults/
 *.ldf
 
 appsettings.Development.json
+
+/App/
+/BoCai/
+*.bak
+*.log

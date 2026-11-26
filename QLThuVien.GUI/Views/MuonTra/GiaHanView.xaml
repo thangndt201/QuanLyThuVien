@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.MuonTra.GiaHanView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Background="{StaticResource BrushBg}"><Grid x:Name="RootLayout" Margin="24,20"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel x:Name="PageHeader"><TextBlock Text="Gia hạn sách" Style="{StaticResource PageTitle}"/><TextBlock Text="Chọn độc giả/thẻ để xem sách đang mượn. Số ngày và số lần gia hạn lấy từ Quy định thư viện." Style="{StaticResource PageSubtitle}" Margin="0,4,0,14"/><Border Style="{StaticResource PageSignatureLineStyle}" Margin="0,6,0,12"/></StackPanel>
+  <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,14">
+   <Border Style="{StaticResource CardBorder}" Padding="14,10" Margin="0,0,10,0"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Tổng bản đang mượn" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtBorrowedStat" Text="0" FontSize="23" FontWeight="Bold" Foreground="#175CD3" HorizontalAlignment="Center"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBorder}" Padding="14,10" Margin="5,0"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Bản sắp đến hạn" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtSoonStat" Text="0" FontSize="23" FontWeight="Bold" Foreground="#B54708" HorizontalAlignment="Center"/></StackPanel></Border>
+   <Border Style="{StaticResource CardBorder}" Padding="14,10" Margin="10,0,0,0"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Bản có thể gia hạn" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtEligibleStat" Text="0" FontSize="23" FontWeight="Bold" Foreground="#039855" HorizontalAlignment="Center"/></StackPanel></Border>
+  </UniformGrid>
+  <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0"><DockPanel>
+   <Border DockPanel.Dock="Top" Padding="18,14" BorderBrush="{StaticResource BrushBorder}" BorderThickness="0,0,0,1"><StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="220"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="Độc giả / Thẻ" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CboReader" Style="{StaticResource AcademicSearchableComboBoxStyle}" DisplayMemberPath="HienThi" SelectedValuePath="DocGiaId" Tag="Tìm theo tên, mã độc giả hoặc số thẻ..." SelectionChanged="FilterChanged"/></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="Tìm sách / mã bản / phiếu" Style="{StaticResource FieldLabel}"/><TextBox x:Name="TxtSearch" Style="{StaticResource FilterTextBoxStyle}" Height="42" TextChanged="FilterChanged"/></StackPanel>
+     <StackPanel Grid.Column="3" Margin="12,0,0,0"><TextBlock Text="Điều kiện" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CboEligibility" Style="{StaticResource FilterComboBoxStyle}" DisplayMemberPath="Text" SelectedValuePath="Id" SelectionChanged="FilterChanged"/></StackPanel>
+     <Button Grid.Column="4" Content="Xóa bộ lọc" Style="{StaticResource SecondaryButton}" Height="42" VerticalAlignment="Bottom" Margin="12,0,0,0" Click="ClearFilter_Click"/>
+    </Grid>
+    <Border x:Name="ReaderSummary" Visibility="Collapsed" Margin="0,12,0,0" Padding="12" Background="#F8FAFC" CornerRadius="8" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Độc giả" Style="{StaticResource HintText}"/><TextBlock x:Name="TxtReaderName" FontWeight="SemiBold"/></StackPanel><StackPanel Grid.Column="1"><TextBlock Text="Số thẻ" Style="{StaticResource HintText}"/><TextBlock x:Name="TxtReaderCard"/></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="Sách đang mượn" Style="{StaticResource HintText}"/><TextBlock x:Name="TxtReaderBorrowed"/></StackPanel><StackPanel Grid.Column="3"><TextBlock Text="Có thể gia hạn" Style="{StaticResource HintText}"/><TextBlock x:Name="TxtReaderEligible"/></StackPanel></Grid></Border>
+   </StackPanel></Border>
+   <Border DockPanel.Dock="Top" Style="{StaticResource ListToolbarStyle}"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="#0F9F8F" Margin="0,0,9,0"/><TextBlock x:Name="TxtListSummary" Style="{StaticResource ModuleSummaryStyle}" Text="Chọn độc giả để xem sách đang mượn"/></StackPanel><TextBlock Grid.Column="1" Text="Gia hạn" Foreground="{StaticResource BrushMuted}" FontSize="12"/></Grid></Border>
+   <Grid>
+    <DataGrid x:Name="GridData" MaxHeight="460" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MouseDoubleClick="GridData_MouseDoubleClick" Visibility="Collapsed">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Mã bản" Binding="{Binding MaBanSach}" ElementStyle="{StaticResource CellCode}"/>
+      <DataGridTextColumn Header="Tên sách" Binding="{Binding TieuDe}" Width="*" MinWidth="210"/>
+      <DataGridTextColumn Header="Ngày mượn" Binding="{Binding NgayMuon, StringFormat=dd/MM/yyyy}"/>
+      <DataGridTextColumn Header="Hạn hiện tại" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}"/>
+      <DataGridTextColumn Header="Số lần" Binding="{Binding SoLanGiaHan}" Width="70"/>
+      <DataGridTextColumn Header="Hạn mới dự kiến" Binding="{Binding HanMoiDuKien, StringFormat=dd/MM/yyyy}" Width="120"/>
+      <DataGridTextColumn Header="Điều kiện" Binding="{Binding DieuKien}" Width="210"/>
+      <DataGridTemplateColumn Header="Thao tác" Width="82" HeaderStyle="{StaticResource DataGridActionHeaderStyle}"><DataGridTemplateColumn.CellTemplate><DataTemplate><Button Content="" Style="{StaticResource DataGridActionButtonStyle}" Click="More_Click" ToolTip="Thao tác"><Button.ContextMenu><ContextMenu><MenuItem Header="Gia hạn" Click="RenewMenu_Click"/><MenuItem Header="Xem chi tiết mượn" Click="DetailMenu_Click"/></ContextMenu></Button.ContextMenu></Button></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="&#xE82D;" FontFamily="{StaticResource IconFont}" FontSize="36" Foreground="#98A2B3" HorizontalAlignment="Center"/><TextBlock x:Name="EmptyText" Text="Chọn độc giả để xem sách đang mượn" FontWeight="SemiBold" FontSize="15" HorizontalAlignment="Center" Margin="0,10,0,0"/><TextBlock Text="Tìm theo họ tên, mã độc giả hoặc số thẻ ở phía trên." Foreground="{StaticResource BrushMuted}" Margin="0,5,0,0"/></StackPanel>
+   </Grid>
+  </DockPanel></Border>
+  <TextBlock Grid.Row="3" Margin="0,10,0,0" x:Name="TxtStatus" Foreground="{StaticResource BrushMuted}"/>
+ </Grid>
+ <ScrollViewer x:Name="WorkspaceRenewalPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <Border Style="{StaticResource CardBorder}" Padding="22" Margin="0,0,0,12" MaxWidth="850" HorizontalAlignment="Stretch">
+   <StackPanel>
+    <TextBlock Text="BẢN SÁCH CẦN GIA HẠN *" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+    <Grid x:Name="RenewPickerAnchor" Margin="0,0,0,10">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="RenewSearch" Grid.Column="0" Height="42" Padding="12,8" VerticalContentAlignment="Center"
+       TextChanged="RenewSearch_TextChanged" PreviewKeyDown="RenewSearch_PreviewKeyDown"
+       GotKeyboardFocus="RenewSearch_GotKeyboardFocus" PreviewMouseLeftButtonUp="RenewSearch_PreviewMouseLeftButtonUp"
+       ToolTip="Tìm tên sách, mã bản hoặc barcode" />
+     <!-- Template local to GiaHanView: vector chevron, independent of installed fonts or shared Button styles. -->
+     <Button x:Name="BtnRenewDropdown" Grid.Column="1" Height="42" MinWidth="38"
+       Click="BtnRenewDropdown_Click" ToolTip="Mở danh sách bản sách" Cursor="Hand">
+      <Button.Template>
+       <ControlTemplate TargetType="Button">
+        <Border x:Name="ChevronSurface" Background="#F2F6FD" BorderBrush="#BAC9DA"
+          BorderThickness="1" CornerRadius="0,7,7,0">
+         <Path x:Name="ChevronPath" Data="M 1,2 L 6,7 L 11,2"
+           Width="12" Height="9" Stretch="None" Stroke="#344054"
+           StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+           StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="ChevronSurface" Property="Background" Value="#E4EDFC"/>
+          <Setter TargetName="ChevronSurface" Property="BorderBrush" Value="#91AFF0"/>
+         </Trigger>
+         <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter TargetName="ChevronSurface" Property="BorderBrush" Value="#2563EB"/>
+         </Trigger>
+         <DataTrigger Binding="{Binding IsOpen, ElementName=RenewPopup}" Value="True">
+          <Setter TargetName="ChevronPath" Property="Data" Value="M 1,7 L 6,2 L 11,7"/>
+         </DataTrigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate>
+      </Button.Template>
+     </Button>
+     <Popup x:Name="RenewPopup" PlacementTarget="{Binding ElementName=RenewPickerAnchor}" Placement="Bottom"
+       StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" Closed="RenewPopup_Closed">
+      <Border Background="White" BorderBrush="#BCCBDA" BorderThickness="1" CornerRadius="8"
+       Width="{Binding ActualWidth, ElementName=RenewPickerAnchor}" MaxHeight="310">
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="300">
+        <ListBox x:Name="RenewChoices" BorderThickness="0" PreviewMouseLeftButtonUp="RenewChoices_MouseLeftButtonUp"
+          PreviewKeyDown="RenewChoices_PreviewKeyDown" ScrollViewer.VerticalScrollBarVisibility="Auto">
+         <ListBox.ItemTemplate><DataTemplate>
+          <StackPanel Margin="8,5">
+           <TextBlock Text="{Binding TieuDe}" FontWeight="SemiBold" Foreground="#173B68"
+             TextTrimming="CharacterEllipsis" ToolTip="{Binding TieuDe}" />
+           <TextBlock FontSize="12" Foreground="#667085" TextTrimming="CharacterEllipsis">
+            <Run Text="{Binding MaBanSach}"/><Run Text=" · "/><Run Text="{Binding MaVach}"/>
+            <Run Text=" · Hạn "/><Run Text="{Binding HanTra, StringFormat=dd/MM/yyyy}"/>
+           </TextBlock>
+          </StackPanel>
+         </DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+       </ScrollViewer>
+      </Border>
+     </Popup>
+    </Grid>
+    <TextBlock x:Name="RenewPickerError" Foreground="#B42318" Margin="0,0,0,12"
+      TextWrapping="Wrap" Visibility="Collapsed"/>
+    <TextBlock Text="BẢN SÁCH ĐÃ CHỌN" Style="{StaticResource SectionTitle}" Margin="0,8,0,14"/>
+    <TextBlock Text="THÔNG TIN GIA HẠN" Visibility="Collapsed"/>
+    <TextBlock x:Name="RenewLoanCounts" Foreground="{StaticResource BrushMuted}" Margin="0,0,0,10"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,16,12"><TextBlock Text="Độc giả" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewReader" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,0"/></StackPanel>
+     <StackPanel Grid.Column="1" Margin="0,0,0,12"><TextBlock Text="Số thẻ" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewCard" Margin="0,5,0,0" TextWrapping="Wrap"/></StackPanel>
+    </Grid>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,16,12"><TextBlock Text="Mã phiếu" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewLoan" Margin="0,5,0,0" FontWeight="SemiBold"/></StackPanel>
+     <StackPanel Grid.Column="1" Margin="0,0,0,12"><TextBlock Text="Mã bản sách" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewCopy" Margin="0,5,0,0"/></StackPanel>
+    </Grid>
+    <TextBlock Text="Tên sách" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewTitle" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,14"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,16,12"><TextBlock Text="Hạn hiện tại" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewCurrentDue" Margin="0,5,0,0"/></StackPanel>
+     <StackPanel Grid.Column="1" Margin="0,0,0,12"><TextBlock Text="Hạn dự kiến sau gia hạn" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewNextDue" Margin="0,5,0,0"/></StackPanel>
+    </Grid>
+    <TextBlock Text="Số lần gia hạn" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewCount" Margin="0,5,0,13"/>
+    <TextBlock Text="Điều kiện" Style="{StaticResource HintText}"/><TextBlock x:Name="RenewEligibility" TextWrapping="Wrap" Margin="0,5,0,14" Foreground="{StaticResource BrushMuted}"/>
+    <StackPanel x:Name="WorkspaceRenewActions" Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Content="Hủy" Style="{StaticResource SecondaryButton}" Click="CancelWorkspaceRenew_Click" Margin="0,0,8,0"/>
+     <Button x:Name="BtnWorkspaceRenew" Content="Xác nhận gia hạn" Style="{StaticResource PrimaryButton}" Click="ConfirmWorkspaceRenew_Click"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+ </ScrollViewer>
+ </Grid>
+</UserControl>

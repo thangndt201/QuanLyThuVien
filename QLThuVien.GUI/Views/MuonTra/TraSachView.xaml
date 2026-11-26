@@ -1,0 +1,97 @@
+<UserControl x:Class="QLThuVien.GUI.Views.MuonTra.TraSachView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Background="{StaticResource BrushBg}">
+  <ScrollViewer x:Name="ReturnScroll" VerticalScrollBarVisibility="Auto" PreviewMouseWheel="ReturnScroll_PreviewMouseWheel"><StackPanel x:Name="ContentStack" Margin="24,20">
+   <StackPanel x:Name="PageHeader">
+   <TextBlock Text="Trả sách" Style="{StaticResource PageTitle}"/>
+   <TextBlock Text="Tiếp nhận sách trả, kiểm tra tình trạng và hoàn tất giao dịch mượn." Style="{StaticResource PageSubtitle}" Margin="0,4,0,14"/>
+   <Border Style="{StaticResource PageSignatureLineStyle}" Margin="0,6,0,12"/>
+   </StackPanel>
+
+   <UniformGrid x:Name="ReturnStats" Columns="3" Margin="0,0,0,14">
+    <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="0,0,10,0" BorderBrush="#B2CCFF"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Lượt mượn chưa hoàn tất" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtOpenLoanStat" Text="0" FontSize="24" FontWeight="Bold" Foreground="#175CD3" HorizontalAlignment="Center"/></StackPanel></Border>
+    <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="5,0" BorderBrush="#FEDF89"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Sách sắp đến hạn" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtDueSoonStat" Text="0" FontSize="24" FontWeight="Bold" Foreground="#B54708" HorizontalAlignment="Center"/></StackPanel></Border>
+    <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="10,0,0,0" BorderBrush="#FECDCA"><StackPanel HorizontalAlignment="Center"><TextBlock Text="Sách đang quá hạn" Foreground="{StaticResource BrushMuted}"/><TextBlock x:Name="TxtOverdueStat" Text="0" FontSize="24" FontWeight="Bold" Foreground="#D92D20" HorizontalAlignment="Center"/></StackPanel></Border>
+   </UniformGrid>
+
+   <Border x:Name="ReturnFindSection" Style="{StaticResource CardBorder}" Padding="18" Margin="0,0,0,14"><StackPanel>
+    <TextBlock Text="TÌM GIAO DỊCH" Style="{StaticResource SectionTitle}"/>
+    <Grid Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="Barcode / Mã bản sách" Style="{StaticResource FieldLabel}"/><TextBox x:Name="TxtScan" Style="{StaticResource FilterTextBoxStyle}" Height="42" ToolTip="Nhập barcode hoặc mã bản..." KeyDown="TxtScan_KeyDown"/></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="Phiếu mượn / Độc giả / Thẻ" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CboLoan" Style="{StaticResource AcademicSearchableComboBoxStyle}" DisplayMemberPath="Text" SelectedValuePath="Id" Tag="Tìm theo mã phiếu, tên độc giả, mã độc giả hoặc số thẻ..." SelectionChanged="CboLoan_SelectionChanged"/></StackPanel>
+     <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Bottom"><Button Content="Tìm" Style="{StaticResource PrimaryButton}" Height="42" Click="FindByCode_Click"/><Button Content="Xóa" Style="{StaticResource SecondaryButton}" Height="42" Margin="8,0,0,0" Click="ClearFilter_Click"/></StackPanel>
+    </Grid>
+   </StackPanel></Border>
+
+   <Border x:Name="OpenLoanSection" Style="{StaticResource CardBorder}" Padding="0" Margin="0,0,0,14">
+    <DockPanel>
+     <Border DockPanel.Dock="Top" Style="{StaticResource ListToolbarStyle}"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource BrushAccent}" Margin="0,0,9,0"/><TextBlock Text="Lượt mượn còn sách chưa trả" Style="{StaticResource ModuleSummaryStyle}"/></StackPanel><TextBlock Grid.Column="1" Text="Chọn ⋮ để xem chi tiết hoặc xử lý trả sách" Foreground="{StaticResource BrushMuted}" FontSize="12"/></Grid></Border>
+     <Grid MinHeight="250">
+      <DataGrid x:Name="GridOpenLoans" MaxHeight="460" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Mã phiếu" Binding="{Binding MaPhieuMuon}" Width="120"/>
+        <DataGridTextColumn Header="Độc giả" Binding="{Binding HoTen}" Width="*" MinWidth="180"/>
+        <DataGridTextColumn Header="Số thẻ" Binding="{Binding SoThe}" Width="120"/>
+        <DataGridTextColumn Header="Ngày mượn" Binding="{Binding NgayMuon, StringFormat=dd/MM/yyyy}" Width="110"/>
+        <DataGridTextColumn Header="Hạn trả gần nhất" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}" Width="125"/>
+        <DataGridTextColumn Header="Sách chưa trả" Binding="{Binding SoSachChuaTra}" Width="105"/>
+        <DataGridTemplateColumn Header="Trạng thái hạn" CellTemplate="{StaticResource TplTrangThaiHanMuon}" Width="135"/>
+        <DataGridTemplateColumn Header="Thao tác" Width="82" HeaderStyle="{StaticResource DataGridActionHeaderStyle}">
+         <DataGridTemplateColumn.CellTemplate><DataTemplate><Button Style="{StaticResource DataGridActionButtonStyle}" Click="LoanMore_Click" ToolTip="Thao tác"/></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+       </DataGrid.Columns>
+      </DataGrid>
+      <StackPanel x:Name="EmptyOpenLoans" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="Không có lượt mượn nào đang chờ trả." FontWeight="SemiBold" FontSize="15"/><TextBlock Text="Các lượt mượn chưa hoàn tất sẽ xuất hiện tại đây." Foreground="{StaticResource BrushMuted}" Margin="0,6,0,0"/></StackPanel>
+     </Grid>
+    </DockPanel>
+   </Border>
+
+   <StackPanel x:Name="ReturnDetailSection" Visibility="Collapsed">
+    <Button Content="← Quay lại danh sách" Style="{StaticResource BackNavigationButtonStyle}" HorizontalAlignment="Left" Click="BackToList_Click" Margin="0,0,0,12"/>
+    <TextBlock x:Name="ReturnProcessTitle" Text="XỬ LÝ TRẢ SÁCH" Style="{StaticResource PageTitle}" Margin="0,0,0,4"/>
+    <TextBlock x:Name="TxtProcessingSubTitle" Style="{StaticResource PageSubtitle}" Margin="0,0,0,12"/>
+    <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,0,0,14"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="Độc giả" Style="{StaticResource HintText}"/><TextBox x:Name="TxtReader" Text="—" Style="{StaticResource SelectableTextValueStyle}" FontWeight="SemiBold"/></StackPanel>
+     <StackPanel Grid.Column="1"><TextBlock Text="Số thẻ / Phiếu" Style="{StaticResource HintText}"/><TextBox x:Name="TxtLoanInfo" Text="—" Style="{StaticResource SelectableTextValueStyle}"/></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="Ngày mượn" Style="{StaticResource HintText}"/><TextBox x:Name="TxtBorrowDate" Text="—" Style="{StaticResource SelectableTextValueStyle}"/></StackPanel>
+    </Grid></Border>
+
+    <Border Style="{StaticResource CardBorder}" Padding="18"><StackPanel>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions><TextBlock Text="SÁCH CHƯA TRẢ" Style="{StaticResource SectionTitle}"/><Border Grid.Column="1" Margin="10,0,0,0" Padding="9,3" CornerRadius="11" Background="#EFF4FF"><TextBlock x:Name="TxtReturnCount" Foreground="#175CD3" FontSize="12" FontWeight="SemiBold"/></Border></Grid>
+     <DataGrid x:Name="GridReturn" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,10,0,0" MinHeight="220" RowHeight="NaN" MinRowHeight="76" SelectionMode="Extended">
+      <DataGrid.Columns>
+       <DataGridCheckBoxColumn Header="Chọn" Binding="{Binding Chon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="52"/>
+       <DataGridTextColumn Header="Mã bản" Binding="{Binding MaBanSach}" IsReadOnly="True" ElementStyle="{StaticResource CellCode}" Width="92"/>
+       
+       <DataGridTextColumn Header="Tên sách" Binding="{Binding TieuDe}" IsReadOnly="True" Width="*" MinWidth="130"/>
+       <DataGridTextColumn Header="Hạn trả" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}" IsReadOnly="True" Width="100"/>
+       <DataGridTemplateColumn Header="Quá hạn" CellTemplate="{StaticResource TplTrangThaiHanMuon}" Width="100"/>
+       <DataGridTextColumn Header="Giá trị" Binding="{Binding GiaTriBanSach, StringFormat='{}{0:#,##0} đ'}" IsReadOnly="True" Width="92"/>
+       <DataGridTemplateColumn Header="Tình trạng sách" Width="130"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+        <Border HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="10" Padding="10,3"><Border.Style><Style TargetType="Border"><Setter Property="Background" Value="#F1F5F9"/><Style.Triggers>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Bình thường"><Setter Property="Background" Value="#ECFDF3"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Hư hỏng nhẹ"><Setter Property="Background" Value="#FFF7ED"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Hư hỏng nặng"><Setter Property="Background" Value="#FEF2F2"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Mất"><Setter Property="Background" Value="#FEF2F2"/></DataTrigger></Style.Triggers></Style></Border.Style>
+         <TextBlock Text="{Binding TinhTrangKiemTraHienThi}" FontSize="12" FontWeight="SemiBold"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#475569"/><Style.Triggers>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Bình thường"><Setter Property="Foreground" Value="#15803D"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Hư hỏng nhẹ"><Setter Property="Foreground" Value="#C2410C"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Hư hỏng nặng"><Setter Property="Foreground" Value="#B91C1C"/></DataTrigger>
+          <DataTrigger Binding="{Binding TinhTrangKiemTraHienThi}" Value="Mất"><Setter Property="Foreground" Value="#B91C1C"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Border>
+       </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+       <DataGridTemplateColumn Header="Ghi chú tình trạng" Width="1.3*" MinWidth="190"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+        <StackPanel VerticalAlignment="Center" Margin="0,6">
+         <TextBlock Text="{Binding GhiChu}" TextWrapping="Wrap" FontSize="12.5" Foreground="#344054" MinHeight="18"/>
+         <Button Content="Đánh giá" Style="{StaticResource SecondaryButton}" Height="30" MinHeight="30" Padding="14,0" Margin="0,6,0,0" HorizontalAlignment="Left" Click="Inspect_Click"/>
+        </StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+      </DataGrid.Columns>
+     </DataGrid>
+     <Border Margin="0,12,0,0" Padding="12" Background="#F8FAFC" CornerRadius="8"><StackPanel><TextBox x:Name="TxtFinePreview" Text="Phạt quá hạn dự kiến: 0 đ" Style="{StaticResource SelectableTextValueStyle}" FontWeight="SemiBold"/><TextBlock Text="Hệ thống tự tính khoản phạt quá hạn và bồi thường theo tình trạng sách đã xác nhận." Style="{StaticResource HintText}" Margin="0,4,0,0"/></StackPanel></Border>
+     <TextBlock Text="Ghi chú phiếu trả" Style="{StaticResource FieldLabel}" Margin="0,14,0,0"/><TextBox x:Name="TxtNote" Height="58" AcceptsReturn="True" TextWrapping="Wrap"/>
+     <Button x:Name="BtnEmbeddedReturn" Content="Xác nhận trả" Style="{StaticResource SuccessButton}" Height="42" HorizontalAlignment="Right" Margin="0,14,0,0" Click="BtnReturn_Click"/>
+    </StackPanel></Border>
+   </StackPanel>
+  </StackPanel></ScrollViewer>
+ </Grid>
+</UserControl>
+

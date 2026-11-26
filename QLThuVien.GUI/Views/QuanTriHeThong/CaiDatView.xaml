@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.QuanTriHeThong.CaiDatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BrushBg}">
+    <Grid Margin="24,16,24,20">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,14">
+            <TextBlock Text="Quản trị hệ thống" Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Text="Quản lý tài khoản, vai trò, quyền và cấu hình nghiệp vụ." Style="{StaticResource PageSubtitleStyle}"/>
+            <Border Style="{StaticResource PageSignatureLineStyle}"/>
+        </StackPanel>
+        <TabControl x:Name="AdminTabs" Grid.Row="1" SelectionChanged="AdminTabs_SelectionChanged">
+            <TabItem x:Name="AccountsTab" Style="{StaticResource ContentTabStyle}">
+                <TabItem.Header><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE77B;" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,0,8,0"/><TextBlock Text="Tài khoản"/></StackPanel></TabItem.Header>
+                <ContentControl x:Name="TaiKhoanHost"/>
+            </TabItem>
+            <TabItem x:Name="RolesTab" Style="{StaticResource ContentTabStyle}">
+                <TabItem.Header><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8D7;" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,0,8,0"/><TextBlock Text="Vai trò &amp; quyền"/></StackPanel></TabItem.Header>
+                <ContentControl x:Name="PhanQuyenHost"/>
+            </TabItem>
+            <TabItem x:Name="RulesTab" Style="{StaticResource ContentTabStyle}">
+                <TabItem.Header><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,0,8,0"/><TextBlock Text="Quy định thư viện"/></StackPanel></TabItem.Header>
+                <ContentControl x:Name="QuyDinhHost"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

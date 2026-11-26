@@ -1,0 +1,114 @@
+﻿<UserControl x:Class="QLThuVien.GUI.Views.TrangChu.TrangChuDocGiaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BrushBg}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24">
+            <Border CornerRadius="18" Padding="28" Margin="0,0,0,18" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0B2340" Offset="0"/>
+                        <GradientStop Color="#1D4ED8" Offset="0.68"/>
+                        <GradientStop Color="#3B82F6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Ellipse Width="220" Height="220" Fill="White" Opacity="0.05" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-120,-40,0"/>
+                    <Ellipse Width="130" Height="130" Fill="White" Opacity="0.06" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,190,-85"/>
+                    <StackPanel Orientation="Horizontal">
+                    <Border x:Name="HomeAvatar" Width="64" Height="64" CornerRadius="32" Background="#30FFFFFF" BorderBrush="#55FFFFFF" BorderThickness="1" Margin="0,0,18,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="HomeAvatarGlyph" Text="&#xE77B;" Style="{StaticResource IconGlyph}" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtWelcome" Text="Xin chào" Foreground="White" FontSize="25" FontWeight="Bold"/>
+                        <TextBlock Text="Cổng thông tin cá nhân của bạn tại Thư viện Đại học Quốc gia." Foreground="#D7E6FA" FontSize="13" Margin="0,6,0,0"/>
+                        <TextBlock Text="Theo dõi sách đang mượn, thời hạn trả và khoản phạt của chính bạn." Foreground="#BFD5F2" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border x:Name="AccessWarning" Visibility="Collapsed" Style="{StaticResource AcademicCardStyle}" Padding="22" Margin="0,0,0,18" BorderBrush="#F5B7B1" BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource IconFont}" FontSize="24" Foreground="#B42318" Margin="0,0,14,0" VerticalAlignment="Top"/>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtAccessWarningTitle" Text="Không thể mở cổng độc giả" FontWeight="Bold" FontSize="16" Foreground="#B42318"/>
+                        <TextBlock x:Name="TxtAccessWarning" Margin="0,5,0,0" Foreground="{StaticResource BrushMuted}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="ReaderContent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+                        <StackPanel><TextBlock Text="SÁCH ĐANG MƯỢN" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="TxtBorrowed" Text="0" FontSize="26" FontWeight="Bold" Foreground="#2563EB" Margin="0,7,0,2"/><TextBlock Text="Chưa hoàn tất trả" Foreground="{StaticResource BrushMuted}" FontSize="10.5"/></StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+                        <StackPanel><TextBlock Text="SẮP ĐẾN HẠN" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="TxtDueSoon" Text="0" FontSize="26" FontWeight="Bold" Foreground="#D97706" Margin="0,7,0,2"/><TextBlock x:Name="TxtDueSoonWindow" Text="Trong 3 ngày tới" Foreground="{StaticResource BrushMuted}" FontSize="10.5"/></StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+                        <StackPanel><TextBlock Text="SÁCH QUÁ HẠN" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="TxtOverdue" Text="0" FontSize="26" FontWeight="Bold" Foreground="#DC2626" Margin="0,7,0,2"/><TextBlock Text="Cần liên hệ quầy" Foreground="{StaticResource BrushMuted}" FontSize="10.5"/></StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+                        <StackPanel><TextBlock Text="PHẠT CHƯA THANH TOÁN" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="TxtFine" Text="0 đ" FontSize="21" FontWeight="Bold" Foreground="#D97706" Margin="0,10,0,2"/><TextBlock x:Name="TxtFineCount" Text="0 khoản" Foreground="{StaticResource BrushMuted}" FontSize="10.5"/></StackPanel>
+                    </Border>
+                    <Border Grid.Column="4" Style="{StaticResource StatCard}">
+                        <StackPanel><TextBlock Text="THẺ THƯ VIỆN" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="TxtCardStatus" Text="—" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BrushGreen}" Margin="0,10,0,2"/><TextBlock x:Name="TxtCardExpiry" Text="—" Foreground="{StaticResource BrushMuted}" FontSize="10.5" TextWrapping="Wrap"/></StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource AcademicCardStyle}" Padding="0" Margin="0,0,12,0" MinHeight="260">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <StackPanel Margin="18,16,18,10">
+                                <TextBlock Text="Sách cần chú ý" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BrushText}"/>
+                                <TextBlock Text="Các lượt đang mượn được sắp theo hạn trả gần nhất." Foreground="{StaticResource BrushMuted}" FontSize="11.5" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Grid Grid.Row="1">
+                                <DataGrid x:Name="GridAttention" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" BorderThickness="0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Tên sách" Binding="{Binding TieuDe}" Width="*"/>
+                                        <DataGridTextColumn Header="Hạn trả" Binding="{Binding HanTra, StringFormat=dd/MM/yyyy}" Width="110"/>
+                                        <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="105"/>
+                                        <DataGridTextColumn Header="Khả năng gia hạn" Binding="{Binding KhaNangGiaHan}" Width="130"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock x:Name="EmptyAttention" Text="Bạn hiện không có sách đang mượn." Visibility="Collapsed" Foreground="{StaticResource BrushMuted}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource AcademicCardStyle}" Padding="18" MinHeight="260">
+                        <StackPanel>
+                            <TextBlock Text="Truy cập nhanh" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BrushText}" Margin="0,0,0,12"/>
+                            <Button Tag="TraCuuSach" Content="Tra cứu sách" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8" Click="Quick_Click"/>
+                            <Button Tag="TaiKhoan:DangMuon" Content="Sách đang mượn" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" Click="Quick_Click"/>
+                            <Button Tag="TaiKhoan:LichSu" Content="Lịch sử mượn trả" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" Click="Quick_Click"/>
+                            <Button Tag="TaiKhoan:KhoanPhat" Content="Khoản phạt" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" Click="Quick_Click"/>
+                            <Button Tag="TaiKhoan:TaiKhoan" Content="Tài khoản của tôi" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" Click="Quick_Click"/>
+                            <Button Tag="TroLyAI" Content="Trợ lý AI" Style="{StaticResource SecondaryButton}" Click="Quick_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" x:Name="CardNotice" Style="{StaticResource AcademicAccentCardStyle}" Padding="18" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtNoticeTitle" FontWeight="Bold" FontSize="14" Foreground="{StaticResource BrushText}"/>
+                        <TextBlock x:Name="TxtNotice" Margin="0,4,0,0" Foreground="{StaticResource BrushMuted}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

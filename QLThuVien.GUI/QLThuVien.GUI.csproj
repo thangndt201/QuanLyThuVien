@@ -1,20 +1,212 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath></PropertyGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
   <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{44444444-4444-4444-8444-444444444444}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>QLThuVien.GUI</RootNamespace>
+    <AssemblyName>QLThuVien.GUI</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <LangVersion>7.3</LangVersion>
+    <StartupObject>QLThuVien.GUI.Program</StartupObject>
+    <ApplicationIcon>Images\LogoDHQG.ico</ApplicationIcon>
   </PropertyGroup>
-
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\QLThuVien.BUS\QLThuVien.BUS.csproj" />
-    <ProjectReference Include="..\QLThuVien.ET\QLThuVien.ET.csproj" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="Views\QuanTriHeThong\QuyDinhView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page><Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TaiKhoan\DangNhapWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TaiKhoan\QuenMatKhauWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\BaoCaoThongKe\BaoCaoView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLyDocGia\DocGiaView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\DungChung\GenericCrudView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\GiaHanView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\KhoanPhatView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\DungChung\MultiTableView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\MuonSachView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\LichSuMuonTraView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\QuanLyMuonTraView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLySach\NhapSach\NhapSachView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLyDocGia\TheThuVienView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TroLyAI\TraCuuAIView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLySach\TraCuuSachView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\MuonTra\TraSachView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TrangChu\TrangChuView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TrangChu\TrangChuDocGiaView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TaiKhoan\HoSoTaiKhoanWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\TaiKhoan\TaiKhoanCuaToiView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanTriHeThong\QuanLyTaiKhoanView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanTriHeThong\DanhSachTaiKhoanView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanTriHeThong\QuanLyVaiTroView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanTriHeThong\CaiDatView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLySach\DanhMuc\DanhMucView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="Views\QuanLySach\DanhMuc\DanhMucTabView.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ViewModels\MuonTra\MuonSachViewModel.cs" />
+    <Compile Include="ViewModels\MuonTra\LichSuMuonTraViewModel.cs" />
+    <Compile Include="ViewModels\MuonTra\TraSachViewModel.cs" />
+    <Compile Include="ViewModels\MuonTra\GiaHanViewModel.cs" />
+    <Compile Include="ViewModels\MuonTra\KhoanPhatViewModel.cs" />
+    <Compile Include="ViewModels\QuanLyDocGia\DocGiaViewModel.cs" />
+    <Compile Include="ViewModels\QuanLyDocGia\TheDocGiaViewModel.cs" />
+    <Compile Include="ViewModels\QuanLySach\SachLookupCache.cs" />
+    <Compile Include="ViewModels\QuanLySach\TraCuuSachViewModel.cs" />
+    <Compile Include="ViewModels\QuanLySach\QuanLySachViewModel.cs" />
+    <Compile Include="ViewModels\DatabaseStartupViewModel.cs" />
+    <Compile Include="ViewModels\BaoCaoViewModel.cs" />
+    <Compile Include="ViewModels\QuanTriHeThong\QuyDinhViewModel.cs" />
+    <Compile Include="ViewModels\QuanTriHeThong\QuanTriHeThongViewModel.cs" />
+    <Compile Include="ViewModels\TaiKhoanCuaToiViewModel.cs" />
+    <Compile Include="ViewModels\TrangChuDocGiaViewModel.cs" />
+    <Compile Include="ViewModels\AiChatViewModel.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TaiKhoan\DangNhapWindow.xaml.cs"><DependentUpon>DangNhapWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TaiKhoan\QuenMatKhauWindow.xaml.cs"><DependentUpon>QuenMatKhauWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\BaoCaoThongKe\BaoCaoView.xaml.cs"><DependentUpon>BaoCaoView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLyDocGia\DocGiaView.xaml.cs"><DependentUpon>DocGiaView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLyDocGia\DocGiaDialogs.cs" />
+    <Compile Include="Views\DungChung\GenericCrudView.xaml.cs"><DependentUpon>GenericCrudView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\GiaHanView.xaml.cs"><DependentUpon>GiaHanView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\KhoanPhatView.xaml.cs"><DependentUpon>KhoanPhatView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\DungChung\MultiTableView.xaml.cs"><DependentUpon>MultiTableView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\MuonSachView.xaml.cs"><DependentUpon>MuonSachView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\LichSuMuonTraView.xaml.cs"><DependentUpon>LichSuMuonTraView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\QuanLyMuonTraView.xaml.cs"><DependentUpon>QuanLyMuonTraView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLySach\NhapSach\NhapSachView.xaml.cs"><DependentUpon>NhapSachView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLyDocGia\TheThuVienView.xaml.cs"><DependentUpon>TheThuVienView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TroLyAI\TraCuuAIView.xaml.cs"><DependentUpon>TraCuuAIView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TroLyAI\ChatMarkdown.cs" />
+    <Compile Include="Views\QuanLySach\TraCuuSachView.xaml.cs"><DependentUpon>TraCuuSachView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\MuonTra\TraSachView.xaml.cs"><DependentUpon>TraSachView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TrangChu\TrangChuView.xaml.cs"><DependentUpon>TrangChuView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TrangChu\TrangChuDocGiaView.xaml.cs"><DependentUpon>TrangChuDocGiaView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TaiKhoan\HoSoTaiKhoanWindow.xaml.cs"><DependentUpon>HoSoTaiKhoanWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\TaiKhoan\IHienThiAnhDaiDien.cs" />
+    <Compile Include="DungChung\AnhDaiDienHelper.cs" />
+    <Compile Include="Views\TaiKhoan\DoiAnhDaiDienWindow.cs" />
+    <Compile Include="Views\TaiKhoan\TaiKhoanCuaToiView.xaml.cs"><DependentUpon>TaiKhoanCuaToiView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanTriHeThong\QuanLyTaiKhoanView.xaml.cs"><DependentUpon>QuanLyTaiKhoanView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanTriHeThong\DanhSachTaiKhoanView.xaml.cs"><DependentUpon>DanhSachTaiKhoanView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanTriHeThong\QuanLyVaiTroView.xaml.cs"><DependentUpon>QuanLyVaiTroView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanTriHeThong\HopThoaiQuanTriHeThong.cs" />
+    <Compile Include="Views\QuanTriHeThong\CaiDatView.xaml.cs"><DependentUpon>CaiDatView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLySach\DanhMuc\DanhMucView.xaml.cs"><DependentUpon>DanhMucView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Views\QuanLySach\DanhMuc\DanhMucTabView.xaml.cs"><DependentUpon>DanhMucTabView.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="Controls\PasswordInputControl.cs" />
+    <Compile Include="DungChung\CirculationUi.cs" />
+    <Compile Include="Controls\PaginationControl.cs" />
+    <Compile Include="Views\MuonTra\HopThoaiMuonTra.cs" />
+    <Compile Include="Views\TroLyAI\CaiDatAIWindow.cs" />
+    <Compile Include="Views\DungChung\EditRecordWindow.cs" />
+    <Compile Include="Views\QuanLySach\DauSach\DauSachEditWindow.cs" /><Compile Include="Views\QuanLySach\DauSach\DauSachImportPreviewWindow.cs" /><Compile Include="Views\QuanLySach\NhapSach\NhapSachImportPreviewWindow.cs" />
+    <Compile Include="Views\DungChung\MultiSelectWindow.cs" />
+    <Compile Include="Views\DungChung\QuickAddWindow.cs" />
+    <Compile Include="Views\QuanLySach\DanhMuc\NhaCungCapTabView.cs" />
+    <Compile Include="Views\QuanLySach\DungChung\SachUi.cs" />
+    <Compile Include="Views\QuanLySach\DauSach\DauSachListView.cs" />
+    <Compile Include="Views\QuanLySach\DauSach\DauSachDetailView.cs" />
+    <Compile Include="Views\QuanLySach\DauSach\DauSachFormView.cs" />
+    <Compile Include="Views\QuanLySach\ViTriSach\KeSachView.cs" />
+    <Compile Include="Views\QuanLySach\ViTriSach\ViTriSachDetailView.cs" />
+    <Compile Include="Views\QuanLySach\ViTriSach\ViTriSachEditWindow.cs" />
+    <Compile Include="Views\QuanLySach\BanSach\BanSachListView.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\NhapSachPopupLayout.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\NhapSachPopupWindow.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\NhapSachListView.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\PhieuNhapDetailView.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\PhieuNhapFormView.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\ImportBookSelectionRow.cs" />
+    <Compile Include="Views\QuanLySach\NhapSach\ChonDauSachWindow.cs" />
+    <Compile Include="DungChung\PopupSizing.cs" />
+    <Compile Include="DungChung\DetailUi.cs" />
+    <Compile Include="Views\DungChung\DetailDialog.cs" />
+    <Compile Include="Views\MuonTra\ThaoTacMuonTraWindow.cs" />
+    <Compile Include="Views\BaoCaoThongKe\XemTruocBaoCaoWindow.cs" />
+    <Compile Include="Services\InBaoCaoCrystalService.cs" />
+    <Compile Include="Views\DungChung\SearchSuggestionPopup.cs" />
+    <Compile Include="Views\QuanLySach\BanSach\RecordDetailDialogs.cs" />
+    <Compile Include="Views\QuanLySach\ViTriSach\ChonViTriSachControl.cs" />
+    <Compile Include="Views\QuanLySach\ViTriSach\XepViTriHangLoatWindow.cs" />
+    <Compile Include="Views\QuanLySach\DungChung\SachActions.cs" />
+    <Compile Include="Services\AiSettingsStore.cs" />
+    <Compile Include="DungChung\ModuleCacheState.cs" />
+    <Compile Include="Services\Excel\ExcelExportService.cs" /><Compile Include="Services\Excel\ExcelImportService.cs" /><Compile Include="DungChung\DisplayMetadata.cs" />
+    <Compile Include="VaiTroConverter.cs" /><Compile Include="Services\AnhBiaSachService.cs" /><Compile Include="Views\QuanTriHeThong\QuyDinhView.xaml.cs"><DependentUpon>QuyDinhView.xaml</DependentUpon></Compile>
+    <Compile Include="AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup><None Include="App.config" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\QLThuVien.BUS\QLThuVien.BUS.csproj"><Project>{33333333-3333-4333-8333-333333333333}</Project><Name>QLThuVien.BUS</Name></ProjectReference>
+    <ProjectReference Include="..\QLThuVien.ET\QLThuVien.ET.csproj"><Project>{11111111-1111-4111-8111-111111111111}</Project><Name>QLThuVien.ET</Name></ProjectReference>
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Views\" />
+    <Resource Include="Images\LogoDHQG.png" />
+    <Resource Include="Images\LogoDHQG.ico" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Images\Books\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\BookCovers\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup><Content Include="Reports\MuonTra.rpt"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content><Content Include="Reports\KhoanPhat.rpt"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content><Content Include="Reports\NhapSach.rpt"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content><Content Include="Reports\TinhTrangKho.rpt"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content><Content Include="Reports\DocGia.rpt"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
 </Project>
+
