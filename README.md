@@ -182,4 +182,4 @@ Các thao tác đóng gói được trình bày trong [hướng dẫn đóng gó
 
 ## Nguồn gốc dự án
 
-Đồ án Quản lý Thư viện của **Nhóm 13** được thực hiện theo mô hình ứng dụng desktop nhiều tầng. Repository được duy trì tại tài khoản GitHub **thangndt201** để lưu trữ và phát triển phiên bản hiện tại.
+Đồ án Quản lý Thư viện của được thực hiện theo mô hình ứng dụng desktop nhiều tầng. Repository được duy trì tại tài khoản GitHub **thangndt201** để lưu trữ và phát triển phiên bản hiện tại.
