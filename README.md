@@ -2,7 +2,7 @@
 
 Ứng dụng desktop hỗ trợ quản lý hoạt động thư viện: tra cứu sách, quản lý kho, độc giả và thẻ thư viện, xử lý mượn – trả, khoản phạt và báo cáo. Hệ thống có giao diện cho khách, độc giả, nhân viên và quản trị viên với phạm vi sử dụng theo quyền được cấp.
 
-Đây là **đồ án cá nhân do Nguyễn Đức Thắng tự thực hiện toàn bộ**, từ thiết kế cơ sở dữ liệu, xây dựng giao diện đến xử lý nghiệp vụ và tích hợp các thành phần của ứng dụng.
+Đây là **đồ án môn học do Nguyễn Đức Thắng thực hiện**, từ thiết kế cơ sở dữ liệu, xây dựng giao diện đến xử lý nghiệp vụ và tích hợp các thành phần của ứng dụng.
 
 **Công nghệ chính:** C# · WPF/XAML · .NET Framework 4.7.2 · SQL Server · ADO.NET
 
@@ -10,7 +10,7 @@
 
 ## Vai trò và phạm vi thực hiện
 
-**Người thực hiện:** Nguyễn Đức Thắng — phát triển toàn bộ ứng dụng.
+**Người thực hiện:** Nguyễn Đức Thắng.
 
 - Thiết kế cơ sở dữ liệu SQL Server và các lớp dữ liệu dùng chung.
 - Tổ chức mã nguồn theo các tầng ET, DAL, BUS và GUI.
