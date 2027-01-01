@@ -6,14 +6,7 @@
 
 **Công nghệ chính:** C# · WPF/XAML · .NET Framework 4.7.2 · SQL Server · ADO.NET
 
-> 📷 **Ảnh tổng quan:** Thêm ảnh màn hình chính tại đây.
-
-<!-- Khi đã thêm ảnh docs/screenshots/tong-quan.png, xóa dòng thông báo phía trên
-và bỏ hai dấu chú thích bao quanh dòng Markdown dưới đây để hiển thị ảnh.
-
-![Giao diện tổng quan ứng dụng Quản lý Thư viện](docs/screenshots/tong-quan.png)
-
--->
+![Giao diện tổng quan ứng dụng Quản lý Thư viện](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/tong-quan.png)
 
 ## Vai trò và phạm vi thực hiện
 
@@ -48,41 +41,31 @@ và bỏ hai dấu chú thích bao quanh dòng Markdown dưới đây để hi�
 
 Tìm kiếm và xem thông tin sách, vị trí cùng khả năng mượn.
 
-> 📷 Thêm ảnh vào `docs/screenshots/tra-cuu-sach.png`.
-
-<!-- ![Màn hình tra cứu sách](docs/screenshots/tra-cuu-sach.png) -->
+![Màn hình tra cứu sách](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/tra-cuu-sach.png)
 
 ### Quản lý mượn – trả
 
 Lập phiếu mượn, theo dõi hạn trả và xử lý trả sách.
 
-> 📷 Thêm ảnh vào `docs/screenshots/muon-tra.png`.
-
-<!-- ![Màn hình quản lý mượn trả](docs/screenshots/muon-tra.png) -->
+![Màn hình quản lý mượn trả](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/muon-tra.png)
 
 ### Quản lý sách và kho
 
 Quản lý đầu sách, các bản sách và thông tin lưu trữ.
 
-> 📷 Thêm ảnh vào `docs/screenshots/quan-ly-sach.png`.
-
-<!-- ![Màn hình quản lý sách và kho](docs/screenshots/quan-ly-sach.png) -->
+![Màn hình quản lý sách và kho](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/quan-ly-sach.png)
 
 ### Báo cáo
 
 Xem và tổng hợp dữ liệu hoạt động thư viện.
 
-> 📷 Thêm ảnh vào `docs/screenshots/bao-cao.png`.
-
-<!-- ![Màn hình báo cáo thư viện](docs/screenshots/bao-cao.png) -->
+![Màn hình báo cáo thư viện](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/bao-cao.png)
 
 ### Trợ lý AI
 
 Tra cứu sách và thông tin thư viện bằng câu hỏi, theo phạm vi quyền của tài khoản.
 
-> 📷 Thêm ảnh vào `docs/screenshots/tro-ly-ai.png`.
-
-<!-- ![Màn hình trợ lý AI](docs/screenshots/tro-ly-ai.png) -->
+![Màn hình trợ lý AI](https://raw.githubusercontent.com/thangndt201/QuanLyThuVien/main/docs/screenshots/tro-ly-ai.png)
 
 ## Công nghệ và kiến trúc
 
